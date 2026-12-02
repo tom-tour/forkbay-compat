@@ -1,5 +1,5 @@
 {
- "every": 6,
+ "every": 2,
  "recentDays": 21,
  "minReports": 5,
  "worksLow": 0.6,
@@ -4372,5 +4372,5 @@
    }
   }
  },
- "generated": "2026-12-02T23:04Z"
+ "generated": "2026-12-02T23:36Z"
 }

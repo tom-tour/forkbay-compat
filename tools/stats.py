@@ -3,7 +3,7 @@
 
 Writes data/stats.json. Only numbers are kept: no text, name or link of a report leaves its source.
 A share of good results is given with its 95 % range (Wilson): a verdict is only written when the range is narrow enough.
-Run several times a day by .github/workflows/daily.yml.
+Run every 2 hours by .github/workflows/daily.yml.
 """
 import hashlib
 import json
@@ -411,7 +411,7 @@ def main():
                                         "ids": names[g].get("ids", []) if g in names else [], "forks": {}})
         game["forks"][f] = entry
 
-    doc = {"every": 6, "recentDays": RECENT_DAYS, "minReports": MIN_REPORTS, "worksLow": WORKS_LOW, "failsHigh": FAILS_HIGH,
+    doc = {"every": 2, "recentDays": RECENT_DAYS, "minReports": MIN_REPORTS, "worksLow": WORKS_LOW, "failsHigh": FAILS_HIGH,
            "sources": sources, "games": out_games}
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     # The date only changes with the numbers, so that a run with nothing new writes nothing.
