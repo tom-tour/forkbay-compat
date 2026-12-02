@@ -29,6 +29,17 @@ const FR = {
   'Updated': 'Mis à jour', 'Players (here)': 'Joueurs (ici)', 'Eglantine issues': 'Tickets Eglantine', 'Lichii issues': 'Tickets Lichii',
   'Eglantine wiki': 'Wiki Eglantine', 'wichforks reports': 'Rapports wichforks', 'wichforks guide': 'Guide wichforks',
   'Report this game': 'Faire un rapport sur ce jeu', 'program id': 'identifiant',
+  'Projects': 'Projets', 'Projects for this game': 'Projets pour ce jeu', 'Native port (recompiled)': 'Portage natif (recompilé)',
+  'Emulator made for this game': 'Émulateur fait pour ce jeu', 'Emulator': 'Émulateur', 'Active': 'Actif', 'Slowing down': 'Ralenti',
+  'Inactive': 'Inactif', 'Archived': 'Archivé', 'Gone': 'Disparu', 'last change': 'dernier changement',
+  'Results per emulator': 'Résultats par émulateur', 'Confirmed': 'Confirmé', 'Single report': 'Un seul rapport', 'Mixed': 'Partagé', 'Old': 'Ancien',
+  'Confirmed: at least 2 reports of the last 60 days agree, from 2 sources or 3 reports. Single report: one recent report. Mixed: recent reports disagree. Old: nothing in the last 60 days.': 'Confirmé : au moins 2 rapports des 60 derniers jours sont d\'accord, venant de 2 sources ou au nombre de 3. Un seul rapport : un rapport récent. Partagé : les rapports récents se contredisent. Ancien : rien depuis 60 jours.',
+  'last report': 'dernier rapport', 'Inactive project': 'Projet inactif',
+  'Guide last changed': 'Dernier changement du guide', 'check the recent reports below.': 'vérifie les rapports récents plus bas.',
+  'switch2e directory': 'Annuaire switch2e', 'Lists projects per game from what their developers say, not from tests.': 'Liste les projets par jeu d\'après ce que disent leurs développeurs, pas d\'après des tests.',
+  'Open its page': 'Voir sa page', 'reviewed': 'revu le', 'Project activity': 'Activité des projets', 'checked': 'vérifié le',
+  'When the code or the builds of each project last changed, read every day from their repositories. Active: in the last 14 days. Slowing down: 15 to 45 days. Inactive: more than 45 days.': 'Quand le code ou les versions de chaque projet ont changé pour la dernière fois, lu chaque jour dans leurs dépôts. Actif : dans les 14 derniers jours. Ralenti : de 15 à 45 jours. Inactif : plus de 45 jours.',
+  'Any game': 'Tous les jeux', 'Recompiled ports run one game natively, built from your own copy.': 'Les portages recompilés font tourner un seul jeu nativement, construit depuis ta propre copie.',
 };
 let LANG = 'en';
 try { LANG = localStorage.getItem('lang') || (navigator.language || '').slice(0, 2) === 'fr' && 'fr' || 'en'; } catch (e) { LANG = (navigator.language || '').startsWith('fr') ? 'fr' : 'en'; }
@@ -37,7 +48,7 @@ const t = s => (LANG === 'fr' && FR[s]) || s;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fold = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const $ = id => document.getElementById(id);
-const safeUrl = u => /^https:\/\/(github\.com|lichii\.zortos\.me|ko-fi\.com)\//.test(u || '') ? u : '';
+const safeUrl = u => /^https:\/\/(github\.com|lichii\.zortos\.me|ko-fi\.com|git\.eden-emu\.dev|git\.magicbean\.dev|switch2e\.com)\//.test(u || '') ? u : '';
 
 // --- Reading, with a short copy in the browser so that GitHub's 60 requests per hour are enough ---
 async function fetchCached(url, kind) {
@@ -79,6 +90,75 @@ function otherGame(name) {
   let g = GAMES.find(x => x.slug === slug);
   if (!g) { g = { name: n, slug, ids: [], aliases: [], keys: [fold(n)], other: true }; GAMES.push(g); }
   return g;
+}
+
+// --- Projects: when each one last changed, read every day by tools/projects.py ---
+let PROJECTS = { projects: [], sources: {} };
+const DAY = 864e5;
+function activity(p) {
+  if (p.gone) return { k: 'Gone', cls: 'Unplayable', days: null };
+  if (p.archived) return { k: 'Archived', cls: 'Unplayable', days: null };
+  const last = Math.max(...[p.lastCommit, p.lastRelease].filter(Boolean).map(Date.parse), 0);
+  if (!last) return { k: 'Inactive', cls: 'Loads', days: null, last: 0 };
+  const days = Math.floor((Date.now() - last) / DAY);
+  return { k: days <= 14 ? 'Active' : days <= 45 ? 'Slowing down' : 'Inactive', cls: days <= 14 ? 'Perfect' : days <= 45 ? 'Runs' : 'Loads', days, last };
+}
+function activityPill(p) {
+  const a = activity(p);
+  return `<span class="pill o-${a.cls}" title="${esc(t('last change'))} ${esc(a.last ? ago(a.last) : '')}">${esc(t(a.k))}</span>${a.last ? ` <span class="meta">${esc(t('last change'))} ${esc(ago(a.last))}</span>` : ''}`;
+}
+// The project an emulator name of a report stands for: "Eglantine", "Selevet", "Lichii build-457"...
+function projectOf(name) {
+  const f = ' ' + fold(name) + ' ';
+  if (f.trim().length < 3) return null;
+  let best = null, len = 0;
+  for (const p of PROJECTS.projects) for (const k of [p.name, p.id.replace(/-/g, ' ')].map(fold)) if (f.includes(' ' + k + ' ') && k.length > len) { best = p; len = k.length; }
+  return best;
+}
+const projectsFor = g => PROJECTS.projects.filter(p => p.games.some(id => (g.ids || []).includes(id)));
+const kindName = p => t(p.kind === 'recomp' ? 'Native port (recompiled)' : p.games.length ? 'Emulator made for this game' : 'Emulator');
+function projectRow(p) {
+  const url = safeUrl(p.url || (p.host === 'github' ? `https://github.com/${p.repo}` : `${p.host}/${p.repo}`));
+  return `<div class="rep"><div class="who"><b>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</b><span class="tag">${esc(kindName(p))}</span></div><div class="what"><p>${activityPill(p)}</p><p class="meta">${esc(p.platforms.join(' · '))}${p.release ? ` · ${esc(p.release)}` : ''}</p></div></div>`;
+}
+
+// --- Results per emulator, with how far they can be trusted ---
+const RECENT = 60 * DAY;
+const GROUP = { Perfect: 'good', Playable: 'good', Runs: 'mid', Loads: 'bad', Unplayable: 'bad' };
+function perEmulator(reports) {
+  const by = {};
+  for (const r of reports) {
+    if (!r.emulator || !OUTCOMES.includes(r.outcome)) continue;
+    const p = projectOf(r.emulator);
+    const key = p ? p.name : r.emulator;
+    (by[key] = by[key] || { name: key, p, all: [] }).all.push(r);
+  }
+  return Object.values(by).map(e => {
+    const recent = e.all.filter(r => r.date && Date.now() - r.date <= RECENT);
+    const c = counts(recent.length ? recent : e.all);
+    const main = OUTCOMES.reduce((a, o) => c[o] > c[a] ? o : a, OUTCOMES.find(o => c[o]) || OUTCOMES[0]);
+    const agree = recent.filter(r => GROUP[r.outcome] === GROUP[main]);
+    const srcs = new Set(agree.map(r => r.src)).size;
+    let conf = 'Old';
+    if (recent.length === 1) conf = 'Single report';
+    else if (recent.length > 1) conf = agree.length >= 2 && (srcs >= 2 || agree.length >= 3) && agree.length * 3 >= recent.length * 2 ? 'Confirmed' : 'Mixed';
+    return { ...e, recent, main, conf, last: Math.max(0, ...e.all.map(r => r.date || 0)) };
+  }).sort((a, b) => ['Confirmed', 'Single report', 'Mixed', 'Old'].indexOf(a.conf) - ['Confirmed', 'Single report', 'Mixed', 'Old'].indexOf(b.conf) || OUTCOMES.indexOf(a.main) - OUTCOMES.indexOf(b.main) || b.recent.length - a.recent.length);
+}
+function perEmulatorHtml(list) {
+  if (!list.length) return '';
+  const confCls = { Confirmed: 'Perfect', 'Single report': 'Runs', Mixed: 'Loads', Old: 'Fixed' };
+  return `<h3>${esc(t('Results per emulator'))}</h3><div class="card">${list.map(e => {
+    const a = e.p && activity(e.p);
+    return `<div class="rep"><div class="who"><b>${esc(e.name)}</b><span class="pill o-${esc(e.main)}">${esc(t(e.main))}</span></div><div class="what"><p><span class="pill o-${confCls[e.conf]}">${esc(t(e.conf))}</span> <span class="meta">${LANG === 'fr' ? `${e.recent.length} sur ${e.all.length} dans les 60 derniers jours` : `${e.recent.length} of ${e.all.length} in the last 60 days`} · ${esc(t('last report'))} ${esc(ago(e.last))}</span></p>${a && (a.k === 'Inactive' || a.k === 'Archived' || a.k === 'Gone') ? `<p class="meta o-Loads">${esc(t('Inactive project'))} · ${esc(t('last change'))} ${esc(a.last ? ago(a.last) : '?')}</p>` : ''}</div></div>`;
+  }).join('')}<p class="meta">${esc(t('Confirmed: at least 2 reports of the last 60 days agree, from 2 sources or 3 reports. Single report: one recent report. Mixed: recent reports disagree. Old: nothing in the last 60 days.'))}</p></div>`;
+}
+
+function renderProjects() {
+  const list = [...PROJECTS.projects].sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'recomp' ? 1 : -1) || (activity(b).last || 0) - (activity(a).last || 0));
+  const gameNames = p => p.games.length ? p.games.map(id => (GAMES.find(g => (g.ids || []).includes(id)) || { name: id }).name).join(', ') : t('Any game');
+  return `<a class="back" href="#/">← ${esc(t('All games'))}</a><h1>${esc(t('Project activity'))}</h1><p class="muted small">${esc(t('When the code or the builds of each project last changed, read every day from their repositories. Active: in the last 14 days. Slowing down: 15 to 45 days. Inactive: more than 45 days.'))}${PROJECTS.checked ? ` ${esc(t('checked'))} ${esc(PROJECTS.checked)}.` : ''}</p><p class="muted small">${esc(t('Recompiled ports run one game natively, built from your own copy.'))}</p>
+  <div class="card">${list.map(p => projectRow(p).replace('</div></div>', `<p class="meta">${esc(gameNames(p))}</p></div></div>`)).join('')}</div>`;
 }
 
 // The "### Label" sections of a GitHub issue form.
@@ -213,6 +293,8 @@ let ITEMS = [];
 async function loadAll() {
   renderSources();
   try { const g = await (await fetch('data/games.json')).json(); indexGames(g.games); } catch (e) { indexGames([]); }
+  try { PROJECTS = await (await fetch('data/projects.json')).json(); } catch (e) { /* the page works without it */ }
+  renderSources();
   await Promise.all(SOURCES.map(async s => {
     STATE[s.id] = { state: 'wait' };
     renderSources();
@@ -240,7 +322,9 @@ function renderSources() {
     const st = STATE[s.id] || { state: 'wait' };
     const tip = st.state === 'err' ? (st.rate ? t('GitHub limits reading to 60 requests per hour: try again later.') : t('Not reachable')) : '';
     return `<a class="src ${st.state}" href="${esc(s.home)}" target="_blank" rel="noopener" title="${esc(tip)}"><i></i>${esc(t(s.name))}${st.state === 'ok' ? ` · ${st.n}` : ''}</a>`;
-  }).join('') + `<span class="src" title="${esc(t('The Lichii site does not let other pages read its reports yet. NX2 Launcher reads them directly.'))}"><i></i>Lichii · <a href="https://lichii.zortos.me/reports" target="_blank" rel="noopener">lichii.zortos.me</a></span>`;
+  }).join('') + `<span class="src" title="${esc(t('The Lichii site does not let other pages read its reports yet. NX2 Launcher reads them directly.'))}"><i></i>Lichii · <a href="https://lichii.zortos.me/reports" target="_blank" rel="noopener">lichii.zortos.me</a></span>`
+    + `<a class="src" href="https://switch2e.com" target="_blank" rel="noopener" title="${esc(t('Lists projects per game from what their developers say, not from tests.'))}"><i></i>switch2e${PROJECTS.sources.switch2e && PROJECTS.sources.switch2e.reviewed ? ` · ${esc(t('reviewed'))} ${esc(PROJECTS.sources.switch2e.reviewed)}` : ''}</a>`
+    + (PROJECTS.projects.length ? `<a class="src ok" href="#/projects"><i></i>${esc(t('Project activity'))} · ${PROJECTS.projects.length}</a>` : '');
 }
 
 const ago = ms => {
@@ -299,8 +383,11 @@ function renderGame(slug) {
   const s = gameStats(g);
   const facts = [];
   for (const w of s.its.filter(i => i.kind === 'status')) facts.push(`<div class="card"><h2>${esc(t('Eglantine compatibility page'))}</h2><span class="pill o-${esc(w.outcome)}">${esc(t(w.outcome))}</span> <span class="meta">${esc(w.build)}</span><p class="small">${esc(clip(w.text, 360))}</p><p class="meta"><a href="${esc(safeUrl(w.url))}" target="_blank" rel="noopener">${esc(t('Open'))} ↗</a></p></div>`);
-  for (const p of s.its.filter(i => i.kind === 'pick')) facts.push(`<div class="card"><h2>${esc(t('wichforks guide pick'))}${p.game !== g.name ? ` <span class="meta">(${esc(p.game)})</span>` : ''}</h2><p><b>${esc(p.pick)}</b></p>${p.also && p.also !== 'None' ? `<p class="small">${esc(t('Also try'))}${LANG === 'fr' ? ' : ' : ': '}${esc(p.also)}</p>` : ''}<p class="meta">${esc(p.text)}</p></div>`);
+  const wf = PROJECTS.sources.wichforks && PROJECTS.sources.wichforks.updated;
+  const wfOld = wf && Date.now() - Date.parse(wf) > 21 * DAY ? `<p class="small o-Runs">${esc(t('Guide last changed'))} ${esc(ago(Date.parse(wf)))}${LANG === 'fr' ? ' : ' : ': '}${esc(t('check the recent reports below.'))}</p>` : '';
+  for (const p of s.its.filter(i => i.kind === 'pick')) facts.push(`<div class="card"><h2>${esc(t('wichforks guide pick'))}${p.game !== g.name ? ` <span class="meta">(${esc(p.game)})</span>` : ''}</h2>${wfOld}<p><b>${esc(p.pick)}</b>${(q => q && activity(q).k !== 'Active' && activity(q).k !== 'Slowing down' ? ` <span class="pill o-Loads">${esc(t('Inactive project'))}</span>` : '')(projectOf(p.pick))}</p>${p.also && p.also !== 'None' ? `<p class="small">${esc(t('Also try'))}${LANG === 'fr' ? ' : ' : ': '}${esc(p.also)}</p>` : ''}<p class="meta">${esc(p.text)}</p></div>`);
   if (g.lichii) facts.push(`<div class="card"><h2>${esc(t('Lichii reports'))}</h2><p class="small muted">${esc(t('The Lichii site does not let other pages read its reports yet. NX2 Launcher reads them directly.'))}</p><p><a class="btn" href="https://lichii.zortos.me/games/${encodeURIComponent(g.lichii)}" target="_blank" rel="noopener">${esc(t('Open the reports on the Lichii site'))} ↗</a></p></div>`);
+  if (g.switch2e) facts.push(`<div class="card"><h2>${esc(t('switch2e directory'))}</h2><p class="small muted">${esc(t('Lists projects per game from what their developers say, not from tests.'))}</p><p><a class="btn" href="https://switch2e.com/games/${encodeURIComponent(g.switch2e)}/" target="_blank" rel="noopener">${esc(t('Open its page'))} ↗</a></p></div>`);
   for (const n of s.its.filter(i => i.kind === 'native')) facts.push(`<div class="card"><h2>${esc(t('Native port (nxnative)'))}</h2><p class="small muted">${esc(t('Mac, iPhone and iPad: the game runs natively, not in an emulator.'))}</p><p><a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">${esc(t('Open its profile'))} ↗</a></p></div>`);
   let reps = s.its.filter(i => i.kind === 'report').sort((a, b) => (b.date || 0) - (a.date || 0));
   const srcs = [...new Set(reps.map(r => r.src))], emus = [...new Set(reps.map(r => r.emulator).filter(Boolean))].sort();
@@ -310,6 +397,8 @@ function renderGame(slug) {
   const reportUrl = newReportUrl(g);
   return `<a class="back" href="#/">← ${esc(t('All games'))}</a>
   <div class="row-head"><h1>${esc(g.name)}</h1><p class="meta">${(g.ids || []).length ? `${esc(t('program id'))} ${g.ids.map(esc).join(', ')}` : ''}</p>${barHtml(counts(s.reports))}<p class="cta"><a class="btn primary" href="${esc(reportUrl)}" target="_blank" rel="noopener">${esc(t('Report this game'))}</a></p></div>
+  ${perEmulatorHtml(perEmulator(s.reports))}
+  ${projectsFor(g).length ? `<h3>${esc(t('Projects for this game'))}</h3><div class="card">${projectsFor(g).map(projectRow).join('')}<p class="meta"><a href="#/projects">${esc(t('Project activity'))}</a></p></div>` : ''}
   ${facts.length ? `<h3>${esc(t('Status per source'))}</h3><div class="facts">${facts.join('')}</div>` : ''}
   <h3>${esc(t('Reports'))} · ${reps.length}</h3>
   <div class="tools"><select id="fsrc"><option value="">${esc(t('All sources'))}</option>${srcs.map(x => `<option value="${esc(x)}" ${FSRC === x ? 'selected' : ''}>${esc(srcName(x))}</option>`).join('')}</select><select id="femu"><option value="">${esc(t('All emulators'))}</option>${emus.map(x => `<option ${FEMU === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
@@ -341,7 +430,7 @@ function route() {
   findRoute();
   const m = location.hash.match(/^#\/game\/([a-z0-9-]+)$/);
   const focus = document.activeElement && document.activeElement.id === 'q';
-  $('view').innerHTML = m ? renderGame(m[1]) : renderList();
+  $('view').innerHTML = location.hash === '#/projects' ? renderProjects() : m ? renderGame(m[1]) : renderList();
   for (const b of document.querySelectorAll('.bar span[data-w]')) b.style.width = b.dataset.w + '%';
   if (focus && $('q')) { const q = $('q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
 }

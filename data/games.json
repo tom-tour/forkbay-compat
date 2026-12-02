@@ -1,5 +1,5 @@
 {
- "note": "One row per game. ids are the console program ids (the first is the main one); aliases are the other names the sources use. lichii is the game's page on lichii.zortos.me, nxnative the folder of its profile in seedds/nxnative.",
+ "note": "One row per game. ids are the console program ids (the first is the main one); aliases are the other names the sources use. lichii is the game's page on lichii.zortos.me, nxnative the folder of its profile in seedds/nxnative. switch2e is the game's page on switch2e.com.",
  "games": [
   {
    "ids": [
@@ -10,7 +10,8 @@
     "MKW"
    ],
    "lichii": "mario-kart-world-5483943",
-   "nxnative": "0400C3F00006E000"
+   "nxnative": "0400C3F00006E000",
+   "switch2e": "mario-kart-world"
   },
   {
    "ids": [
@@ -22,7 +23,8 @@
     "DK Bananza"
    ],
    "lichii": "donkey-kong-bananza-5483961",
-   "nxnative": "040074A01BF12000"
+   "nxnative": "040074A01BF12000",
+   "switch2e": "donkey-kong-bananza"
   },
   {
    "ids": [
@@ -42,7 +44,8 @@
     "Legend of Green"
    ],
    "lichii": "the-legend-of-zelda-ocarina-of-time-5532594",
-   "nxnative": "0400486024DEC000"
+   "nxnative": "0400486024DEC000",
+   "switch2e": "ocarina-of-time"
   },
   {
    "ids": [
@@ -51,7 +54,8 @@
    "name": "Splatoon Raiders",
    "aliases": [],
    "lichii": "splatoon-raiders-5492483",
-   "nxnative": "0400380020056000"
+   "nxnative": "0400380020056000",
+   "switch2e": "splatoon-raiders"
   },
   {
    "ids": [
@@ -63,7 +67,8 @@
     "Fire Emblem"
    ],
    "lichii": "fire-emblem-fortune-s-weave-5501959",
-   "nxnative": "04007EF01F8AE000"
+   "nxnative": "04007EF01F8AE000",
+   "switch2e": "fire-emblem-fortunes-weave"
   },
   {
    "ids": [
@@ -75,7 +80,8 @@
     "Pokopia"
    ],
    "lichii": "pokemon-pokopia-5503567",
-   "nxnative": "0400A3A01EE4C000"
+   "nxnative": "0400A3A01EE4C000",
+   "switch2e": "pokemon-pokopia"
   },
   {
    "ids": [
