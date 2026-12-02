@@ -24,10 +24,10 @@ The other sources are read live by the visitor's browser when the page opens, an
 
 ## How far to trust a result
 
-No source is right every time, so the site shows what each result rests on:
+No source is right every time, and an emulator changes every few days. So the site shows facts, not verdicts:
 
-- **Results per emulator**, for each game: *Confirmed* when at least 2 reports of the last 60 days agree, from 2 sources or 3 reports. *Single report* when there is only one recent report, *Mixed* when recent reports disagree, *Old* when nothing is less than 60 days old.
-- **Project activity**: [tools/projects.py](tools/projects.py) reads every day, from each project's repository, when its code and its builds last changed, into [data/projects.json](data/projects.json). *Active*: in the last 14 days. *Slowing down*: 15 to 45 days. *Inactive*: more than 45 days. The list of projects is [data/projects-list.json](data/projects-list.json).
+- **Results per emulator**, for each game: what the reports of the last 14 days say, the builds they were made with, and how many older reports there are. A report says how one build ran on one computer.
+- **Project activity**: [tools/projects.py](tools/projects.py) reads every day, from each project's repository, when its code and its builds last changed, into [data/projects.json](data/projects.json). A project that changes often is not always better: it is only a fact to know. The list of projects is [data/projects-list.json](data/projects-list.json).
 - **Native ports** (recompiled), which run one game without an emulator, are listed on the page of their game.
 - A guide that has not changed for 3 weeks says so above its pick.
 
@@ -67,10 +67,10 @@ Les autres sources sont lues en direct par le navigateur du visiteur à l'ouvert
 
 ### Quelle confiance accorder à un résultat
 
-Aucune source n'a raison à chaque fois, alors le site montre sur quoi repose chaque résultat :
+Aucune source n'a raison à chaque fois, et un émulateur change tous les quelques jours. Le site montre donc des faits, pas des verdicts :
 
-- **Résultats par émulateur**, pour chaque jeu : *Confirmé* quand au moins 2 rapports des 60 derniers jours sont d'accord, venant de 2 sources ou au nombre de 3. *Un seul rapport* quand il n'y a qu'un rapport récent, *Partagé* quand les rapports récents se contredisent, *Ancien* quand rien n'a moins de 60 jours.
-- **Activité des projets** : [tools/projects.py](tools/projects.py) lit chaque jour, dans le dépôt de chaque projet, quand son code et ses versions ont changé pour la dernière fois, dans [data/projects.json](data/projects.json). *Actif* : dans les 14 derniers jours. *Ralenti* : de 15 à 45 jours. *Inactif* : plus de 45 jours. La liste des projets est [data/projects-list.json](data/projects-list.json).
+- **Résultats par émulateur**, pour chaque jeu : ce que disent les rapports des 14 derniers jours, les builds avec lesquels ils ont été faits, et combien de rapports plus anciens existent. Un rapport dit comment un build a tourné sur un ordinateur.
+- **Activité des projets** : [tools/projects.py](tools/projects.py) lit chaque jour, dans le dépôt de chaque projet, quand son code et ses versions ont changé pour la dernière fois, dans [data/projects.json](data/projects.json). Un projet qui change souvent n'est pas forcément meilleur : c'est seulement un fait à connaître. La liste des projets est [data/projects-list.json](data/projects-list.json).
 - **Les portages natifs** (recompilés), qui font tourner un jeu sans émulateur, sont listés sur la page de leur jeu.
 - Un guide qui n'a pas changé depuis 3 semaines le dit au-dessus de son choix.
 
