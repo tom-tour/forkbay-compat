@@ -134,7 +134,7 @@ function perEmulator(reports) {
   return Object.values(by).map(e => {
     const recent = e.all.filter(r => r.date && Date.now() - r.date <= RECENT);
     const shown = recent.length ? recent : e.all;
-    const builds = [...new Set(shown.map(r => String(r.build || '').trim()).filter(Boolean))];
+    const builds = [...new Set(shown.map(r => String(r.build || '').trim().replace(/^build\s+/i, '')).filter(Boolean))];
     return { ...e, recent, shown, builds, last: Math.max(0, ...e.all.map(r => r.date || 0)) };
   }).sort((a, b) => b.recent.length - a.recent.length || b.last - a.last);
 }
@@ -146,7 +146,7 @@ function perEmulatorHtml(list) {
     const parts = OUTCOMES.filter(o => c[o]).map(o => `<span class="pill o-${o}">${esc(t(o))} · ${c[o]}</span>`).join(' ');
     const n = e.recent.length
       ? (fr ? `${e.recent.length} rapport(s) ces 14 derniers jours, ${e.all.length} en tout` : `${e.recent.length} report(s) in the last 14 days, ${e.all.length} in all`)
-      : (fr ? `Aucun rapport ces 14 derniers jours (${e.all.length} plus anciens)` : `No report in the last 14 days (${e.all.length} older)`);
+      : (fr ? `Aucun rapport ces 14 derniers jours (${e.all.length} plus ancien${e.all.length > 1 ? 's' : ''})` : `No report in the last 14 days (${e.all.length} older)`);
     const builds = e.builds.length ? ` · ${esc(t('builds'))} ${esc(clip(e.builds.slice(0, 4).join(', '), 80))}${e.builds.length > 4 ? '…' : ''}` : '';
     const a = e.p ? activityPill(e.p) : '';
     return `<div class="rep"><div class="who"><b>${esc(e.name)}</b></div><div class="what"><p>${parts}</p>${barHtml(c)}<p class="meta">${esc(n)}${builds} · ${esc(t('last report'))} ${esc(ago(e.last))}</p>${a ? `<p>${a}</p>` : ''}</div></div>`;
