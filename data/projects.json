@@ -190,7 +190,7 @@
    "name": "Banana Native",
    "kind": "emulator",
    "host": "https://git.eden-emu.dev",
-   "repo": "Wick3dPhant0m/BananaNative",
+   "repo": "moceure/BananaNative",
    "platforms": [
     "Android"
    ],
@@ -199,7 +199,8 @@
    "archived": false,
    "lastCommit": "2026-12-02",
    "lastRelease": "2026-11-28",
-   "release": "v0.3.54"
+   "release": "v0.3.54",
+   "movedTo": "Wick3dPhant0m/BananaNative"
   },
   {
    "id": "recompia",

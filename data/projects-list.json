@@ -11,7 +11,7 @@
   { "id": "pokedinner", "name": "PokeDinner", "kind": "emulator", "host": "https://git.eden-emu.dev", "repo": "Franseven/PokeDinner-a-Eglantine-Fork", "platforms": ["Windows"], "games": ["0400A3A01EE4C000"] },
   { "id": "fortunes-eden", "name": "Fortune's Eden", "kind": "emulator", "host": "github", "repo": "TheSneakyBadger/FEFW-Stable-with-60-FPS-Patch", "platforms": ["Windows"], "games": ["04007EF01F8AE000"] },
   { "id": "hokkaido", "name": "Hokkaido", "kind": "emulator", "host": "github", "repo": "pavelgajdo/Hokkaido", "platforms": ["Android"], "games": [] },
-  { "id": "banana-native", "name": "Banana Native", "kind": "emulator", "host": "https://git.eden-emu.dev", "repo": "Wick3dPhant0m/BananaNative", "platforms": ["Android"], "games": [] },
+  { "id": "banana-native", "name": "Banana Native", "kind": "emulator", "host": "https://git.eden-emu.dev", "repo": "moceure/BananaNative", "platforms": ["Android"], "games": [] },
   { "id": "recompia", "name": "Recompia", "kind": "recomp", "host": "github", "repo": "Dittobyte/Recompia", "platforms": ["Windows", "Linux", "macOS"], "games": ["0400A3A01EE4C000"] },
   { "id": "emblemweave", "name": "EmblemWeave", "kind": "recomp", "host": "github", "repo": "XiONDiGiTaL/EmblemWeave", "platforms": ["Windows"], "games": ["04007EF01F8AE000"] },
   { "id": "fefw-recomp", "name": "fefw-recomp", "kind": "recomp", "host": "github", "repo": "metrist38/fefw-recomp", "platforms": ["Windows"], "games": ["04007EF01F8AE000"] },
