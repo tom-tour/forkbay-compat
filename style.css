@@ -33,3 +33,4 @@ select{font:inherit;background:var(--card);color:var(--text);border:1px solid va
 @media (max-width:640px){header{padding:10px 16px}main,footer{padding-left:16px;padding-right:16px}.brand small{display:none}.rep{grid-template-columns:1fr}.rep .who{flex-direction:row;flex-wrap:wrap}}
 .cta{margin-top:12px}
 #lang{flex-wrap:nowrap;flex:none}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}.tbl th,.tbl td{text-align:left;padding:7px 8px;border-top:1px solid var(--line)}.tbl th{color:var(--muted);font-weight:600;border-top:0}

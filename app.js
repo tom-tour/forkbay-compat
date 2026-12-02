@@ -31,8 +31,11 @@ const FR = {
   'Report this game': 'Faire un rapport sur ce jeu', 'program id': 'identifiant',
   'Projects': 'Projets', 'Projects for this game': 'Projets pour ce jeu', 'Native port (recompiled)': 'Portage natif (recompilé)',
   'Emulator made for this game': 'Émulateur fait pour ce jeu', 'Emulator': 'Émulateur', 'Archived': 'Archivé', 'Gone': 'Disparu', 'last change': 'dernier changement',
-  'Results per emulator': 'Résultats par émulateur', 'builds': 'builds',
-  'Only facts: each source has its limits, and an emulator changes every few days. A report says how one build ran on one computer.': 'Seulement des faits : chaque source a ses limites, et un émulateur change tous les quelques jours. Un rapport dit comment un build a tourné sur un ordinateur.',
+  'Results per emulator': 'Résultats par émulateur', 'builds': 'builds', 'All cards': 'Toutes les cartes', 'Sources': 'Sources',
+  'Reliable: playable': 'Fiable : jouable', 'Reliable: does not work': 'Fiable : ne marche pas', 'Not enough reports to conclude': 'Pas assez de rapports pour conclure',
+  'Lichii report site': 'Site de rapports Lichii', 'Players (NX2 Compat)': 'Joueurs (NX2 Compat)', 'Orchid issues': 'Tickets Orchid',
+  'Banana Native issues': 'Tickets Banana Native', 'PokeDinner issues': 'Tickets PokeDinner', 'Statistics': 'Statistiques',
+  'Source': 'Source', 'Read': 'Lus', 'Used': 'Utilisés', 'Not reachable at the last update': 'Injoignable à la dernière mise à jour',
   'last report': 'dernier rapport',
   'Guide last changed': 'Dernier changement du guide', 'check the recent reports below.': 'vérifie les rapports récents plus bas.',
   'switch2e directory': 'Annuaire switch2e', 'Lists projects per game from what their developers say, not from tests.': 'Liste les projets par jeu d\'après ce que disent leurs développeurs, pas d\'après des tests.',
@@ -120,37 +123,67 @@ function projectRow(p) {
   return `<div class="rep"><div class="who"><b>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</b><span class="tag">${esc(kindName(p))}</span></div><div class="what"><p>${activityPill(p)}</p><p class="meta">${esc(p.platforms.join(' · '))}${p.release ? ` · ${esc(p.release)}` : ''}</p></div></div>`;
 }
 
-// --- Results per emulator: what the reports say, as facts. Builds move every few days,
-// so the last 14 days are shown first; older reports are counted apart. ---
-const RECENT = 14 * DAY;
-function perEmulator(reports) {
-  const by = {};
-  for (const r of reports) {
-    if (!r.emulator || !OUTCOMES.includes(r.outcome)) continue;
-    const p = projectOf(r.emulator);
-    const key = p ? p.name : r.emulator;
-    (by[key] = by[key] || { name: key, p, all: [] }).all.push(r);
-  }
-  return Object.values(by).map(e => {
-    const recent = e.all.filter(r => r.date && Date.now() - r.date <= RECENT);
-    const shown = recent.length ? recent : e.all;
-    const builds = [...new Set(shown.map(r => String(r.build || '').trim().replace(/^build\s+/i, '')).filter(Boolean))];
-    return { ...e, recent, shown, builds, last: Math.max(0, ...e.all.map(r => r.date || 0)) };
-  }).sort((a, b) => b.recent.length - a.recent.length || b.last - a.last);
+// --- Results per emulator: data/stats.json, made by tools/stats.py from every source several times a day.
+// A share of good results comes with its 95 % range; a verdict is only given when the range is narrow enough. ---
+let STATS = { games: {}, sources: {} };
+let GPU = '';
+try { GPU = localStorage.getItem('gpu') || ''; } catch (e) { /* blocked */ }
+const statsOf = g => STATS.games[g.slug] || Object.values(STATS.games).find(x => (x.ids || []).some(id => (g.ids || []).includes(id)));
+const pct = x => Math.round(100 * x);
+const VERDICT = { works: ['Reliable: playable', 'Perfect'], fails: ['Reliable: does not work', 'Unplayable'], unsure: ['Not enough reports to conclude', 'Fixed'] };
+function srcList(src) {
+  return Object.entries(src || {}).map(([k, n]) => `${(STATS.sources[k] || {}).name ? t(STATS.sources[k].name) : k} ${n}`).join(', ');
 }
-function perEmulatorHtml(list) {
-  if (!list.length) return '';
+function statLine(x) {
   const fr = LANG === 'fr';
-  return `<h3>${esc(t('Results per emulator'))}</h3><div class="card">${list.map(e => {
-    const c = counts(e.shown);
-    const parts = OUTCOMES.filter(o => c[o]).map(o => `<span class="pill o-${o}">${esc(t(o))} · ${c[o]}</span>`).join(' ');
-    const n = e.recent.length
-      ? (fr ? `${e.recent.length} rapport(s) ces 14 derniers jours, ${e.all.length} en tout` : `${e.recent.length} report(s) in the last 14 days, ${e.all.length} in all`)
-      : (fr ? `Aucun rapport ces 14 derniers jours (${e.all.length} plus ancien${e.all.length > 1 ? 's' : ''})` : `No report in the last 14 days (${e.all.length} older)`);
-    const builds = e.builds.length ? ` · ${esc(t('builds'))} ${esc(clip(e.builds.slice(0, 4).join(', '), 80))}${e.builds.length > 4 ? '…' : ''}` : '';
-    const a = e.p ? activityPill(e.p) : '';
-    return `<div class="rep"><div class="who"><b>${esc(e.name)}</b></div><div class="what"><p>${parts}</p>${barHtml(c)}<p class="meta">${esc(n)}${builds} · ${esc(t('last report'))} ${esc(ago(e.last))}</p>${a ? `<p>${a}</p>` : ''}</div></div>`;
-  }).join('')}<p class="meta">${esc(t('Only facts: each source has its limits, and an emulator changes every few days. A report says how one build ran on one computer.'))}</p></div>`;
+  const share = fr ? `${pct(x.good / x.n)} % jouable ou parfait (entre ${pct(x.low)} et ${pct(x.high)} %)` : `${pct(x.good / x.n)} % playable or perfect (between ${pct(x.low)} and ${pct(x.high)} %)`;
+  const n = fr ? `${x.n} rapport${x.n > 1 ? 's' : ''}` : `${x.n} report${x.n > 1 ? 's' : ''}`;
+  const b = x.builds ? ` · ${t('builds')} ${x.builds[0] === x.builds[1] ? x.builds[0] : x.builds.join('–')}` : '';
+  return `${share} · ${n}${b}`;
+}
+// The best verdict a game has, for the list: playable somewhere, or not working anywhere.
+function bestVerdict(g) {
+  const st = statsOf(g);
+  if (!st) return '';
+  const rec = Object.values(st.forks).map(e => (e.recent || {}).any).filter(Boolean);
+  const ok = Object.entries(st.forks).filter(([, e]) => ((e.recent || {}).any || {}).verdict === 'works').map(([, e]) => e.name);
+  if (ok.length) return `<span class="pill o-Perfect">${esc(t('Reliable: playable'))} · ${esc(ok.join(', '))}</span>`;
+  if (rec.length && rec.every(x => x.verdict === 'fails')) return `<span class="pill o-Unplayable">${esc(t('Reliable: does not work'))}</span>`;
+  return '';
+}
+function statsHtml(g) {
+  const st = statsOf(g);
+  if (!st) return '';
+  const fr = LANG === 'fr';
+  const gpuBtns = [['', 'All cards'], ['NVIDIA', 'NVIDIA'], ['AMD', 'AMD'], ['Intel', 'Intel']].map(([k, l]) => `<button data-k="${k}" class="${GPU === k ? 'on' : ''}">${esc(t(l))}</button>`).join('');
+  const key = GPU || 'any';
+  const forks = Object.entries(st.forks).sort(([, a], [, b]) => (((b.recent || {})[key] || {}).n || 0) - (((a.recent || {})[key] || {}).n || 0) || (((b.all || {})[key] || {}).n || 0) - (((a.all || {})[key] || {}).n || 0));
+  const rows = forks.map(([id, e]) => {
+    const r = (e.recent || {})[key], a = (e.all || {})[key], p = e.problems;
+    if (!r && !a && !p) return '';
+    const v = r ? VERDICT[r.verdict] : VERDICT.unsure;
+    const head = r
+      ? `<p><span class="pill o-${v[1]}">${esc(t(v[0]))}</span></p>${barHtml({ Perfect: 0, Playable: r.good, Runs: r.mid, Loads: 0, Unplayable: r.bad })}<p class="meta">${esc(statLine(r))} · ${esc(t('last report'))} ${esc(ago(Date.parse(r.last)))}</p><p class="meta">${esc(t('Sources'))}${fr ? ' : ' : ': '}${esc(srcList(r.sources))}</p>`
+      : `<p class="meta">${esc(fr ? `Aucun rapport ces ${STATS.recentDays} derniers jours` : `No report in the last ${STATS.recentDays} days`)}${GPU ? esc(fr ? ` avec une carte ${GPU}` : ` with a ${GPU} card`) : ''}.</p>`;
+    const older = a && (!r || a.n > r.n) ? `<p class="meta">${esc(fr ? 'Depuis le début' : 'Since the start')}${fr ? ' : ' : ': '}${esc(statLine(a))}</p>` : '';
+    const probs = p && p.open ? `<p class="meta o-Loads">${esc(fr ? `${p.open} problème${p.open > 1 ? 's' : ''} ouvert${p.open > 1 ? 's' : ''} signalé${p.open > 1 ? 's' : ''}` : `${p.open} open problem${p.open > 1 ? 's' : ''} reported`)}${GPU && p[GPU] ? esc(fr ? `, dont ${p[GPU]} avec une carte ${GPU}` : `, ${p[GPU]} with a ${GPU} card`) : ''}${p.fixed ? esc(fr ? ` · ${p.fixed} corrigé${p.fixed > 1 ? 's' : ''}` : ` · ${p.fixed} fixed`) : ''}</p>` : '';
+    return `<div class="rep"><div class="who"><b>${esc(e.name)}</b></div><div class="what">${head}${older}${probs}</div></div>`;
+  }).join('');
+  if (!rows) return '';
+  const rule = fr
+    ? `Calculé à partir de toutes les sources, sur les ${STATS.recentDays} derniers jours, en comptant un rapport par personne et par build. « Fiable : jouable » quand même le bas de la fourchette dépasse ${pct(STATS.worksLow)} %, « Fiable : ne marche pas » quand le haut reste sous ${pct(STATS.failsHigh)} %, et seulement à partir de ${STATS.minReports} rapports. La fourchette est l'intervalle de confiance à 95 %.`
+    : `Counted from every source, over the last ${STATS.recentDays} days, one report per person and build. "Reliable: playable" when even the low end of the range is above ${pct(STATS.worksLow)} %, "Reliable: does not work" when the high end stays under ${pct(STATS.failsHigh)} %, and only from ${STATS.minReports} reports. The range is the 95 % confidence interval.`;
+  return `<h3>${esc(t('Results per emulator'))}</h3><div class="tools"><div class="seg" id="gpu">${gpuBtns}</div>${STATS.generated ? `<span class="meta">${esc(t('Updated'))} ${esc(ago(Date.parse(STATS.generated)))}</span>` : ''}</div><div class="card">${rows}<p class="meta">${esc(rule)} <a href="#/stats">${esc(t('Statistics'))}</a></p></div>`;
+}
+
+function renderStatsSources() {
+  const fr = LANG === 'fr';
+  const rows = Object.entries(STATS.sources || {}).map(([, x]) => `<tr><td><a href="${esc(safeUrl(x.url) || '#/stats')}" target="_blank" rel="noopener">${esc(t(x.name))}</a></td><td>${x.error ? `<span class="o-Unplayable">${esc(t('Not reachable at the last update'))}</span>` : esc(x.read)}</td><td>${x.error ? '' : esc(x.used)}</td></tr>`).join('');
+  const text = fr
+    ? `Toutes les ${STATS.every || 6} heures, NX2 Compat lit chaque source, garde ce qui nomme un jeu, un émulateur et un résultat, et compte : par jeu, par émulateur et par marque de carte graphique. Seuls les nombres sont gardés ici, jamais le texte des rapports. Les tickets comptent comme des problèmes signalés, pas comme des résultats.`
+    : `Every ${STATS.every || 6} hours, NX2 Compat reads each source, keeps what names a game, an emulator and a result, and counts: per game, per emulator and per graphics card maker. Only the numbers are kept here, never the text of the reports. Issues count as reported problems, not as results.`;
+  return `<a class="back" href="#/">← ${esc(t('All games'))}</a><h1>${esc(t('Statistics'))}</h1><p class="muted small">${esc(text)}${STATS.generated ? ` ${esc(t('Updated'))} ${esc(ago(Date.parse(STATS.generated)))}.` : ''}</p>
+  <div class="card"><table class="tbl"><thead><tr><th>${esc(t('Source'))}</th><th>${esc(t('Read'))}</th><th>${esc(t('Used'))}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function renderProjects() {
@@ -293,6 +326,7 @@ async function loadAll() {
   renderSources();
   try { const g = await (await fetch('data/games.json')).json(); indexGames(g.games); } catch (e) { indexGames([]); }
   try { PROJECTS = await (await fetch('data/projects.json')).json(); } catch (e) { /* the page works without it */ }
+  try { STATS = await (await fetch('data/stats.json')).json(); for (const x of Object.values(STATS.games)) if (!GAMES.some(g => g.slug === fold(x.name).replace(/ /g, '-'))) otherGame(x.name); } catch (e) { /* the page works without it */ }
   renderSources();
   await Promise.all(SOURCES.map(async s => {
     STATE[s.id] = { state: 'wait' };
@@ -323,7 +357,8 @@ function renderSources() {
     return `<a class="src ${st.state}" href="${esc(s.home)}" target="_blank" rel="noopener" title="${esc(tip)}"><i></i>${esc(t(s.name))}${st.state === 'ok' ? ` · ${st.n}` : ''}</a>`;
   }).join('') + `<span class="src" title="${esc(t('The Lichii site does not let other pages read its reports yet. NX2 Launcher reads them directly.'))}"><i></i>Lichii · <a href="https://lichii.zortos.me/reports" target="_blank" rel="noopener">lichii.zortos.me</a></span>`
     + `<a class="src" href="https://switch2e.com" target="_blank" rel="noopener" title="${esc(t('Lists projects per game from what their developers say, not from tests.'))}"><i></i>switch2e${PROJECTS.sources.switch2e && PROJECTS.sources.switch2e.reviewed ? ` · ${esc(t('reviewed'))} ${esc(PROJECTS.sources.switch2e.reviewed)}` : ''}</a>`
-    + (PROJECTS.projects.length ? `<a class="src ok" href="#/projects"><i></i>${esc(t('Project activity'))} · ${PROJECTS.projects.length}</a>` : '');
+    + (PROJECTS.projects.length ? `<a class="src ok" href="#/projects"><i></i>${esc(t('Project activity'))} · ${PROJECTS.projects.length}</a>` : '')
+    + (Object.keys(STATS.sources || {}).length ? `<a class="src ok" href="#/stats"><i></i>${esc(t('Statistics'))} · ${Object.keys(STATS.sources).length} sources</a>` : '');
 }
 
 const ago = ms => {
@@ -356,12 +391,12 @@ function gameStats(g) {
 
 function renderList() {
   const words = fold(Q).split(' ').filter(Boolean);
-  let list = GAMES.filter(g => words.every(w => g.keys.some(k => k.includes(w)))).map(g => ({ g, s: gameStats(g) })).filter(x => x.s.its.length || !x.g.other);
+  let list = GAMES.filter(g => words.every(w => g.keys.some(k => k.includes(w)))).map(g => ({ g, s: gameStats(g) })).filter(x => x.s.its.length || !x.g.other || statsOf(x.g));
   if (SORT === 'name') list.sort((a, b) => a.g.name.localeCompare(b.g.name));
   else if (SORT === 'latest') list.sort((a, b) => b.s.last - a.s.last);
   else list.sort((a, b) => b.s.reports.length - a.s.reports.length || b.s.its.length - a.s.its.length);
   const known = list.filter(x => !x.g.other), others = list.filter(x => x.g.other);
-  const card = ({ g, s }) => `<a class="game" href="#/game/${esc(g.slug)}"><b>${esc(g.name)}</b><div class="counts">${s.reports.length ? `<span class="pill">${plural(s.reports.length, 'report', 'reports')}</span>` : ''}${s.problems.length ? `<span class="pill o-Problem">${plural(s.problems.length, 'problem', 'problems')}</span>` : ''}${s.last ? `<span class="pill">${esc(ago(s.last))}</span>` : ''}</div>${barHtml(counts(s.reports))}</a>`;
+  const card = ({ g, s }) => `<a class="game" href="#/game/${esc(g.slug)}"><b>${esc(g.name)}</b><div class="counts">${bestVerdict(g)}${s.reports.length ? `<span class="pill">${plural(s.reports.length, 'report', 'reports')}</span>` : ''}${s.problems.length ? `<span class="pill o-Problem">${plural(s.problems.length, 'problem', 'problems')}</span>` : ''}${s.last ? `<span class="pill">${esc(ago(s.last))}</span>` : ''}</div>${barHtml(counts(s.reports))}</a>`;
   const loading = Object.values(STATE).some(s => s.state === 'wait');
   return `<div class="tools"><input type="text" id="q" placeholder="${esc(t('Search a game'))}" aria-label="${esc(t('Search a game'))}" value="${esc(Q)}" autocomplete="off"><div class="seg" id="sort">${[['reports', 'Most reports'], ['latest', 'Latest'], ['name', 'Name']].map(([k, l]) => `<button data-k="${k}" class="${SORT === k ? 'on' : ''}">${esc(t(l))}</button>`).join('')}</div>${loading ? `<span class="muted small">${esc(t('Loading the sources…'))}</span>` : ''}</div>`
     + (list.length ? `<div class="grid">${known.map(card).join('')}</div>${others.length ? `<h3>${esc(t('Other games'))}</h3><div class="grid">${others.map(card).join('')}</div>` : ''}` : `<p class="empty">${esc(t('No game matches your search.'))}</p>`);
@@ -396,7 +431,7 @@ function renderGame(slug) {
   const reportUrl = newReportUrl(g);
   return `<a class="back" href="#/">← ${esc(t('All games'))}</a>
   <div class="row-head"><h1>${esc(g.name)}</h1><p class="meta">${(g.ids || []).length ? `${esc(t('program id'))} ${g.ids.map(esc).join(', ')}` : ''}</p>${barHtml(counts(s.reports))}<p class="cta"><a class="btn primary" href="${esc(reportUrl)}" target="_blank" rel="noopener">${esc(t('Report this game'))}</a></p></div>
-  ${perEmulatorHtml(perEmulator(s.reports))}
+  ${statsHtml(g)}
   ${projectsFor(g).length ? `<h3>${esc(t('Projects for this game'))}</h3><div class="card">${projectsFor(g).map(projectRow).join('')}<p class="meta"><a href="#/projects">${esc(t('Project activity'))}</a></p></div>` : ''}
   ${facts.length ? `<h3>${esc(t('Status per source'))}</h3><div class="facts">${facts.join('')}</div>` : ''}
   <h3>${esc(t('Reports'))} · ${reps.length}</h3>
@@ -429,7 +464,7 @@ function route() {
   findRoute();
   const m = location.hash.match(/^#\/game\/([a-z0-9-]+)$/);
   const focus = document.activeElement && document.activeElement.id === 'q';
-  $('view').innerHTML = location.hash === '#/projects' ? renderProjects() : m ? renderGame(m[1]) : renderList();
+  $('view').innerHTML = location.hash === '#/projects' ? renderProjects() : location.hash === '#/stats' ? renderStatsSources() : m ? renderGame(m[1]) : renderList();
   for (const b of document.querySelectorAll('.bar span[data-w]')) b.style.width = b.dataset.w + '%';
   if (focus && $('q')) { const q = $('q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
 }
@@ -448,6 +483,8 @@ document.addEventListener('change', e => {
   if (e.target.id === 'femu') { FEMU = e.target.value; route(); }
 });
 document.addEventListener('click', e => {
+  const gb = e.target.closest('#gpu button');
+  if (gb) { GPU = gb.dataset.k; try { localStorage.setItem('gpu', GPU); } catch (x) { /* blocked */ } route(); }
   const s = e.target.closest('#sort button');
   if (s) { SORT = s.dataset.k; try { localStorage.setItem('sort', SORT); } catch (x) { /* blocked */ } route(); }
   const l = e.target.closest('#lang button');

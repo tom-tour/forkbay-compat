@@ -1,0 +1,4376 @@
+{
+ "every": 6,
+ "recentDays": 21,
+ "minReports": 5,
+ "worksLow": 0.6,
+ "failsHigh": 0.35,
+ "sources": {
+  "lichii-site": {
+   "name": "Lichii report site",
+   "url": "https://lichii.zortos.me/reports",
+   "read": 900,
+   "used": 900
+  },
+  "here": {
+   "name": "Players (NX2 Compat)",
+   "url": "https://github.com/tom-tour/forkbay-compat/issues?q=label%3Areport",
+   "read": 0,
+   "used": 0
+  },
+  "eg-wiki": {
+   "name": "Eglantine wiki",
+   "url": "https://github.com/Eglantine-Community/Eglantine/wiki/Game-Compatibility",
+   "read": 7,
+   "used": 7
+  },
+  "wf-reports": {
+   "name": "wichforks reports",
+   "url": "https://github.com/riyadhHDA/wichforks",
+   "read": 123,
+   "used": 38
+  },
+  "eg-issues": {
+   "name": "Eglantine issues",
+   "url": "https://github.com/Eglantine-Community/Eglantine/issues",
+   "read": 61,
+   "used": 61
+  },
+  "li-issues": {
+   "name": "Lichii issues",
+   "url": "https://github.com/zortos293/Lichii/issues",
+   "read": 117,
+   "used": 117
+  },
+  "or-issues": {
+   "name": "Orchid issues",
+   "url": "https://github.com/MythosOfs/Orchid/issues",
+   "read": 60,
+   "used": 60
+  },
+  "bn-issues": {
+   "name": "Banana Native issues",
+   "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues",
+   "read": 287,
+   "used": 287
+  },
+  "pd-issues": {
+   "name": "PokeDinner issues",
+   "url": "https://git.eden-emu.dev/Franseven/PokeDinner-a-Eglantine-Fork/issues",
+   "read": 48,
+   "used": 48
+  }
+ },
+ "games": {
+  "animal-crossing-new-horizons-nintendo-switch-2-edition": {
+   "name": "Animal Crossing: New Horizons – Nintendo Switch 2 Edition",
+   "ids": [],
+   "forks": {
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-18",
+       "builds": [
+        341,
+        341
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-18",
+       "builds": [
+        341,
+        341
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-18",
+       "builds": [
+        341,
+        341
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-18",
+       "builds": [
+        341,
+        341
+       ]
+      }
+     }
+    }
+   }
+  },
+  "cyberpunk-2077-ultimate-edition": {
+   "name": "Cyberpunk 2077: Ultimate Edition",
+   "ids": [],
+   "forks": {
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-22",
+       "builds": [
+        366,
+        366
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-22",
+       "builds": [
+        366,
+        366
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-22",
+       "builds": [
+        366,
+        366
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-22",
+       "builds": [
+        366,
+        366
+       ]
+      }
+     }
+    }
+   }
+  },
+  "donkey-kong-bananza": {
+   "name": "Donkey Kong Bananza",
+   "ids": [
+    "040074A01BF12000"
+   ],
+   "forks": {
+    "banana-native": {
+     "name": "Banana Native",
+     "problems": {
+      "open": 16,
+      "openRecent": 12,
+      "fixed": 26
+     }
+    },
+    "eglantine": {
+     "name": "Eglantine",
+     "all": {
+      "any": {
+       "n": 4,
+       "good": 1,
+       "mid": 1,
+       "bad": 2,
+       "low": 0.046,
+       "high": 0.699,
+       "verdict": "unsure",
+       "sources": {
+        "eg-wiki": 1,
+        "wf-reports": 3
+       },
+       "last": "2026-11-04",
+       "builds": [
+        2,
+        212
+       ]
+      },
+      "NVIDIA": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": "2026-11-04",
+       "builds": [
+        212,
+        212
+       ]
+      },
+      "AMD": {
+       "n": 2,
+       "good": 1,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.095,
+       "high": 0.905,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 2
+       },
+       "last": "2026-11-04",
+       "builds": [
+        2,
+        212
+       ]
+      }
+     },
+     "problems": {
+      "open": 1,
+      "openRecent": 0,
+      "fixed": 3
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 14,
+       "good": 7,
+       "mid": 5,
+       "bad": 2,
+       "low": 0.268,
+       "high": 0.732,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 14
+       },
+       "last": "2026-11-30",
+       "builds": [
+        160,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 8,
+       "good": 3,
+       "mid": 4,
+       "bad": 1,
+       "low": 0.137,
+       "high": 0.694,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 8
+       },
+       "last": "2026-11-25",
+       "builds": [
+        160,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 4,
+       "good": 3,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.301,
+       "high": 0.954,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 4
+       },
+       "last": "2026-11-30",
+       "builds": [
+        160,
+        410
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 33,
+       "good": 16,
+       "mid": 11,
+       "bad": 6,
+       "low": 0.325,
+       "high": 0.648,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 33
+       },
+       "last": "2026-11-30",
+       "builds": [
+        93,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 20,
+       "good": 8,
+       "mid": 9,
+       "bad": 3,
+       "low": 0.219,
+       "high": 0.613,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 20
+       },
+       "last": "2026-11-25",
+       "builds": [
+        93,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 7,
+       "good": 5,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.359,
+       "high": 0.918,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 7
+       },
+       "last": "2026-11-30",
+       "builds": [
+        93,
+        410
+       ]
+      },
+      "Apple": {
+       "n": 1,
+       "good": 0,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-10",
+       "builds": [
+        130,
+        130
+       ]
+      }
+     },
+     "problems": {
+      "open": 2,
+      "openRecent": 1,
+      "fixed": 1,
+      "NVIDIA": 2
+     }
+    },
+    "orchid": {
+     "name": "Orchid",
+     "all": {
+      "any": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": "2026-11-05"
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": "2026-11-05"
+      }
+     },
+     "problems": {
+      "open": 1,
+      "openRecent": 1,
+      "fixed": 5
+     }
+    },
+    "pokedinner": {
+     "name": "PokeDinner",
+     "all": {
+      "any": {
+       "n": 2,
+       "good": 1,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.095,
+       "high": 0.905,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 2
+       },
+       "last": "2026-11-04"
+      },
+      "NVIDIA": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": "2026-11-04"
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": "2026-11-04"
+      }
+     },
+     "problems": {
+      "open": 7,
+      "openRecent": 0,
+      "fixed": 9,
+      "NVIDIA": 1,
+      "AMD": 1,
+      "Apple": 1
+     }
+    },
+    "selevet": {
+     "name": "Selevet Eglantine",
+     "all": {
+      "any": {
+       "n": 4,
+       "good": 3,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.301,
+       "high": 0.954,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 4
+       },
+       "last": "2026-11-03"
+      },
+      "NVIDIA": {
+       "n": 3,
+       "good": 2,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.208,
+       "high": 0.939,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 3
+       },
+       "last": "2026-11-03"
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": "2026-11-02"
+      }
+     }
+    }
+   }
+  },
+  "fast-fusion": {
+   "name": "Fast Fusion",
+   "ids": [],
+   "forks": {
+    "banana-native": {
+     "name": "Banana Native",
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 2
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 3,
+       "good": 2,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.208,
+       "high": 0.939,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 3
+       },
+       "last": "2026-11-29",
+       "builds": [
+        366,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-29",
+       "builds": [
+        410,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 2,
+       "good": 1,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.095,
+       "high": 0.905,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-26",
+       "builds": [
+        366,
+        410
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 4,
+       "good": 2,
+       "mid": 2,
+       "bad": 0,
+       "low": 0.15,
+       "high": 0.85,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 4
+       },
+       "last": "2026-11-29",
+       "builds": [
+        150,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 2,
+       "good": 1,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.095,
+       "high": 0.905,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-29",
+       "builds": [
+        150,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 2,
+       "good": 1,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.095,
+       "high": 0.905,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-26",
+       "builds": [
+        366,
+        410
+       ]
+      }
+     },
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 1
+     }
+    }
+   }
+  },
+  "fire-emblem-fortune-s-weave": {
+   "name": "Fire Emblem: Fortune's Weave",
+   "ids": [
+    "04007EF01F8AE000"
+   ],
+   "forks": {
+    "banana-native": {
+     "name": "Banana Native",
+     "problems": {
+      "open": 6,
+      "openRecent": 6,
+      "fixed": 2
+     }
+    },
+    "eglantine": {
+     "name": "Eglantine",
+     "all": {
+      "any": {
+       "n": 1,
+       "good": 0,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "eg-wiki": 1
+       },
+       "last": "2026-11-04",
+       "builds": [
+        206,
+        206
+       ]
+      }
+     },
+     "problems": {
+      "open": 1,
+      "openRecent": 0,
+      "fixed": 4,
+      "NVIDIA": 1
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 16,
+       "good": 14,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.64,
+       "high": 0.965,
+       "verdict": "works",
+       "sources": {
+        "lichii-site": 16
+       },
+       "last": "2026-12-02",
+       "builds": [
+        160,
+        453
+       ]
+      },
+      "NVIDIA": {
+       "n": 10,
+       "good": 10,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.722,
+       "high": 1.0,
+       "verdict": "works",
+       "sources": {
+        "lichii-site": 10
+       },
+       "last": "2026-12-02",
+       "builds": [
+        177,
+        453
+       ]
+      },
+      "AMD": {
+       "n": 6,
+       "good": 4,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.3,
+       "high": 0.903,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 6
+       },
+       "last": "2026-11-28",
+       "builds": [
+        160,
+        410
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 27,
+       "good": 19,
+       "mid": 3,
+       "bad": 5,
+       "low": 0.515,
+       "high": 0.841,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 27
+       },
+       "last": "2026-12-02",
+       "builds": [
+        93,
+        453
+       ]
+      },
+      "NVIDIA": {
+       "n": 17,
+       "good": 13,
+       "mid": 2,
+       "bad": 2,
+       "low": 0.527,
+       "high": 0.904,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 17
+       },
+       "last": "2026-12-02",
+       "builds": [
+        93,
+        453
+       ]
+      },
+      "AMD": {
+       "n": 8,
+       "good": 5,
+       "mid": 0,
+       "bad": 3,
+       "low": 0.306,
+       "high": 0.863,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 8
+       },
+       "last": "2026-11-28",
+       "builds": [
+        117,
+        410
+       ]
+      }
+     },
+     "problems": {
+      "open": 1,
+      "openRecent": 1,
+      "fixed": 1,
+      "AMD": 1
+     }
+    },
+    "orchid": {
+     "name": "Orchid",
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 1
+     }
+    },
+    "pokedinner": {
+     "name": "PokeDinner",
+     "problems": {
+      "open": 1,
+      "openRecent": 0,
+      "fixed": 1,
+      "AMD": 1
+     }
+    }
+   }
+  },
+  "hyrule-warriors-age-of-imprisonment": {
+   "name": "Hyrule Warriors: Age of Imprisonment",
+   "ids": [
+    "04003F40232DE000"
+   ],
+   "forks": {
+    "banana-native": {
+     "name": "Banana Native",
+     "problems": {
+      "open": 1,
+      "openRecent": 1,
+      "fixed": 1
+     }
+    },
+    "eglantine": {
+     "name": "Eglantine",
+     "all": {
+      "any": {
+       "n": 1,
+       "good": 0,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "eg-wiki": 1
+       },
+       "last": "2026-11-03",
+       "builds": [
+        189,
+        189
+       ]
+      }
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 11,
+       "good": 5,
+       "mid": 4,
+       "bad": 2,
+       "low": 0.213,
+       "high": 0.72,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 11
+       },
+       "last": "2026-11-27",
+       "builds": [
+        160,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 4,
+       "good": 2,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.15,
+       "high": 0.85,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 4
+       },
+       "last": "2026-11-20",
+       "builds": [
+        160,
+        366
+       ]
+      },
+      "AMD": {
+       "n": 7,
+       "good": 3,
+       "mid": 4,
+       "bad": 0,
+       "low": 0.158,
+       "high": 0.75,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 7
+       },
+       "last": "2026-11-27",
+       "builds": [
+        177,
+        410
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 18,
+       "good": 5,
+       "mid": 7,
+       "bad": 6,
+       "low": 0.125,
+       "high": 0.509,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 18
+       },
+       "last": "2026-11-27",
+       "builds": [
+        93,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 10,
+       "good": 2,
+       "mid": 3,
+       "bad": 5,
+       "low": 0.057,
+       "high": 0.51,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 10
+       },
+       "last": "2026-11-20",
+       "builds": [
+        93,
+        366
+       ]
+      },
+      "AMD": {
+       "n": 8,
+       "good": 3,
+       "mid": 4,
+       "bad": 1,
+       "low": 0.137,
+       "high": 0.694,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 8
+       },
+       "last": "2026-11-27",
+       "builds": [
+        117,
+        410
+       ]
+      }
+     },
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 1
+     }
+    },
+    "orchid": {
+     "name": "Orchid",
+     "problems": {
+      "open": 1,
+      "openRecent": 0,
+      "fixed": 3,
+      "NVIDIA": 1
+     }
+    },
+    "pokedinner": {
+     "name": "PokeDinner",
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 1
+     }
+    }
+   }
+  },
+  "indiana-jones-and-the-great-circle": {
+   "name": "Indiana Jones and the Great Circle",
+   "ids": [],
+   "forks": {
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 2,
+       "good": 0,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-23",
+       "builds": [
+        366,
+        386
+       ]
+      },
+      "AMD": {
+       "n": 2,
+       "good": 0,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-23",
+       "builds": [
+        366,
+        386
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 2,
+       "good": 0,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-23",
+       "builds": [
+        366,
+        386
+       ]
+      },
+      "AMD": {
+       "n": 2,
+       "good": 0,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-23",
+       "builds": [
+        366,
+        386
+       ]
+      }
+     }
+    }
+   }
+  },
+  "kirby-air-riders": {
+   "name": "Kirby Air Riders",
+   "ids": [
+    "040077201BE50000"
+   ],
+   "forks": {
+    "eglantine": {
+     "name": "Eglantine",
+     "problems": {
+      "open": 2,
+      "openRecent": 1,
+      "fixed": 0,
+      "AMD": 2
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 27,
+       "good": 2,
+       "mid": 17,
+       "bad": 8,
+       "low": 0.021,
+       "high": 0.234,
+       "verdict": "fails",
+       "sources": {
+        "lichii-site": 27
+       },
+       "last": "2026-12-02",
+       "builds": [
+        160,
+        457
+       ]
+      },
+      "NVIDIA": {
+       "n": 10,
+       "good": 1,
+       "mid": 6,
+       "bad": 3,
+       "low": 0.018,
+       "high": 0.404,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 10
+       },
+       "last": "2026-12-02",
+       "builds": [
+        160,
+        457
+       ]
+      },
+      "AMD": {
+       "n": 17,
+       "good": 1,
+       "mid": 11,
+       "bad": 5,
+       "low": 0.01,
+       "high": 0.27,
+       "verdict": "fails",
+       "sources": {
+        "lichii-site": 17
+       },
+       "last": "2026-12-02",
+       "builds": [
+        160,
+        457
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 35,
+       "good": 2,
+       "mid": 18,
+       "bad": 15,
+       "low": 0.016,
+       "high": 0.186,
+       "verdict": "fails",
+       "sources": {
+        "lichii-site": 35
+       },
+       "last": "2026-12-02",
+       "builds": [
+        93,
+        457
+       ]
+      },
+      "NVIDIA": {
+       "n": 12,
+       "good": 1,
+       "mid": 6,
+       "bad": 5,
+       "low": 0.015,
+       "high": 0.354,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 12
+       },
+       "last": "2026-12-02",
+       "builds": [
+        130,
+        457
+       ]
+      },
+      "AMD": {
+       "n": 22,
+       "good": 1,
+       "mid": 12,
+       "bad": 9,
+       "low": 0.008,
+       "high": 0.218,
+       "verdict": "fails",
+       "sources": {
+        "lichii-site": 22
+       },
+       "last": "2026-12-02",
+       "builds": [
+        95,
+        457
+       ]
+      },
+      "Intel": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-07",
+       "builds": [
+        93,
+        93
+       ]
+      }
+     }
+    },
+    "orchid": {
+     "name": "Orchid",
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 1
+     }
+    },
+    "pokedinner": {
+     "name": "PokeDinner",
+     "problems": {
+      "open": 1,
+      "openRecent": 0,
+      "fixed": 0
+     }
+    }
+   }
+  },
+  "kirby-and-the-forgotten-land-nintendo-switch-2-edition-star-crossed-world": {
+   "name": "Kirby and the Forgotten Land – Nintendo Switch 2 Edition + Star-Crossed World",
+   "ids": [],
+   "forks": {
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 10,
+       "good": 3,
+       "mid": 2,
+       "bad": 5,
+       "low": 0.108,
+       "high": 0.603,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 10
+       },
+       "last": "2026-12-02",
+       "builds": [
+        160,
+        457
+       ]
+      },
+      "NVIDIA": {
+       "n": 6,
+       "good": 2,
+       "mid": 1,
+       "bad": 3,
+       "low": 0.097,
+       "high": 0.7,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 6
+       },
+       "last": "2026-12-02",
+       "builds": [
+        160,
+        457
+       ]
+      },
+      "Intel": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-15"
+      },
+      "Apple": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-26",
+       "builds": [
+        410,
+        410
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 10,
+       "good": 3,
+       "mid": 2,
+       "bad": 5,
+       "low": 0.108,
+       "high": 0.603,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 10
+       },
+       "last": "2026-12-02",
+       "builds": [
+        160,
+        457
+       ]
+      },
+      "NVIDIA": {
+       "n": 6,
+       "good": 2,
+       "mid": 1,
+       "bad": 3,
+       "low": 0.097,
+       "high": 0.7,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 6
+       },
+       "last": "2026-12-02",
+       "builds": [
+        160,
+        457
+       ]
+      },
+      "Intel": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-15"
+      },
+      "Apple": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-26",
+       "builds": [
+        410,
+        410
+       ]
+      }
+     }
+    }
+   }
+  },
+  "mario-kart-world": {
+   "name": "Mario Kart World",
+   "ids": [
+    "0400C3F00006E000"
+   ],
+   "forks": {
+    "banana-native": {
+     "name": "Banana Native",
+     "problems": {
+      "open": 10,
+      "openRecent": 9,
+      "fixed": 28
+     }
+    },
+    "eglantine": {
+     "name": "Eglantine",
+     "all": {
+      "any": {
+       "n": 9,
+       "good": 7,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.453,
+       "high": 0.937,
+       "verdict": "unsure",
+       "sources": {
+        "eg-wiki": 1,
+        "wf-reports": 8
+       },
+       "last": "2026-11-04",
+       "builds": [
+        109,
+        212
+       ]
+      },
+      "NVIDIA": {
+       "n": 3,
+       "good": 2,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.208,
+       "high": 0.939,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 3
+       },
+       "last": "2026-11-02",
+       "builds": [
+        109,
+        131
+       ]
+      },
+      "AMD": {
+       "n": 4,
+       "good": 3,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.301,
+       "high": 0.954,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 4
+       },
+       "last": "2026-11-04",
+       "builds": [
+        113,
+        212
+       ]
+      }
+     },
+     "problems": {
+      "open": 7,
+      "openRecent": 5,
+      "fixed": 13,
+      "NVIDIA": 5
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 30,
+       "good": 25,
+       "mid": 4,
+       "bad": 1,
+       "low": 0.664,
+       "high": 0.927,
+       "verdict": "works",
+       "sources": {
+        "lichii-site": 30
+       },
+       "last": "2026-11-30",
+       "builds": [
+        117,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 16,
+       "good": 13,
+       "mid": 2,
+       "bad": 1,
+       "low": 0.57,
+       "high": 0.934,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 16
+       },
+       "last": "2026-11-30",
+       "builds": [
+        160,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 10,
+       "good": 9,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.596,
+       "high": 0.982,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 10
+       },
+       "last": "2026-11-30",
+       "builds": [
+        117,
+        410
+       ]
+      },
+      "Intel": {
+       "n": 3,
+       "good": 3,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.438,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 3
+       },
+       "last": "2026-11-21",
+       "builds": [
+        228,
+        366
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 55,
+       "good": 42,
+       "mid": 7,
+       "bad": 6,
+       "low": 0.637,
+       "high": 0.856,
+       "verdict": "works",
+       "sources": {
+        "lichii-site": 55
+       },
+       "last": "2026-11-30",
+       "builds": [
+        88,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 24,
+       "good": 18,
+       "mid": 3,
+       "bad": 3,
+       "low": 0.551,
+       "high": 0.88,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 24
+       },
+       "last": "2026-11-30",
+       "builds": [
+        93,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 18,
+       "good": 15,
+       "mid": 3,
+       "bad": 0,
+       "low": 0.608,
+       "high": 0.942,
+       "verdict": "works",
+       "sources": {
+        "lichii-site": 18
+       },
+       "last": "2026-11-30",
+       "builds": [
+        93,
+        410
+       ]
+      },
+      "Intel": {
+       "n": 6,
+       "good": 4,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.3,
+       "high": 0.903,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 6
+       },
+       "last": "2026-11-21",
+       "builds": [
+        88,
+        366
+       ]
+      }
+     },
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 5
+     }
+    },
+    "orchid": {
+     "name": "Orchid",
+     "all": {
+      "any": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": "2026-11-05"
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": "2026-11-05"
+      }
+     },
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 3
+     }
+    },
+    "pokedinner": {
+     "name": "PokeDinner",
+     "all": {
+      "any": {
+       "n": 2,
+       "good": 0,
+       "mid": 1,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 2
+       },
+       "last": "2026-11-04"
+      },
+      "NVIDIA": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": "2026-11-04"
+      },
+      "AMD": {
+       "n": 1,
+       "good": 0,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": "2026-11-03"
+      }
+     },
+     "problems": {
+      "open": 5,
+      "openRecent": 0,
+      "fixed": 3,
+      "NVIDIA": 3,
+      "AMD": 1
+     }
+    }
+   }
+  },
+  "mario-tennis-fever": {
+   "name": "Mario Tennis Fever",
+   "ids": [
+    "0400D4201C6EA000"
+   ],
+   "forks": {
+    "banana-native": {
+     "name": "Banana Native",
+     "problems": {
+      "open": 2,
+      "openRecent": 2,
+      "fixed": 2
+     }
+    },
+    "eglantine": {
+     "name": "Eglantine",
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 1
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 3,
+       "good": 2,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.208,
+       "high": 0.939,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 3
+       },
+       "last": "2026-11-22",
+       "builds": [
+        177,
+        366
+       ]
+      },
+      "NVIDIA": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-13",
+       "builds": [
+        177,
+        177
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-15",
+       "builds": [
+        177,
+        177
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 7,
+       "good": 4,
+       "mid": 0,
+       "bad": 3,
+       "low": 0.25,
+       "high": 0.842,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 7
+       },
+       "last": "2026-11-22",
+       "builds": [
+        95,
+        366
+       ]
+      },
+      "NVIDIA": {
+       "n": 2,
+       "good": 1,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.095,
+       "high": 0.905,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-13",
+       "builds": [
+        177,
+        177
+       ]
+      },
+      "AMD": {
+       "n": 3,
+       "good": 1,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.061,
+       "high": 0.792,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 3
+       },
+       "last": "2026-11-15",
+       "builds": [
+        95,
+        177
+       ]
+      },
+      "Apple": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-09",
+       "builds": [
+        125,
+        125
+       ]
+      }
+     },
+     "problems": {
+      "open": 1,
+      "openRecent": 1,
+      "fixed": 2,
+      "NVIDIA": 1
+     }
+    },
+    "orchid": {
+     "name": "Orchid",
+     "all": {
+      "any": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": null
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": null
+      }
+     },
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 6
+     }
+    }
+   }
+  },
+  "metroid-prime-4-beyond": {
+   "name": "Metroid Prime 4: Beyond",
+   "ids": [
+    "010019A01E2F2000"
+   ],
+   "forks": {
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 2,
+       "good": 0,
+       "mid": 1,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-12",
+       "builds": [
+        160,
+        160
+       ]
+      },
+      "NVIDIA": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-12",
+       "builds": [
+        160,
+        160
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 0,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-12",
+       "builds": [
+        160,
+        160
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 3,
+       "good": 0,
+       "mid": 2,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.562,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 3
+       },
+       "last": "2026-11-12",
+       "builds": [
+        88,
+        160
+       ]
+      },
+      "NVIDIA": {
+       "n": 2,
+       "good": 0,
+       "mid": 1,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-12",
+       "builds": [
+        88,
+        160
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 0,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-12",
+       "builds": [
+        160,
+        160
+       ]
+      }
+     }
+    }
+   }
+  },
+  "minecraft": {
+   "name": "Minecraft",
+   "ids": [],
+   "forks": {
+    "eglantine": {
+     "name": "Eglantine",
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 1
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "all": {
+      "any": {
+       "n": 2,
+       "good": 0,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-08",
+       "builds": [
+        93,
+        117
+       ]
+      },
+      "NVIDIA": {
+       "n": 2,
+       "good": 0,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-08",
+       "builds": [
+        93,
+        117
+       ]
+      }
+     }
+    }
+   }
+  },
+  "nintendo-switch-2-welcome-tour": {
+   "name": "Nintendo Switch 2 Welcome Tour",
+   "ids": [],
+   "forks": {
+    "eglantine": {
+     "name": "Eglantine",
+     "all": {
+      "any": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "eg-wiki": 1
+       },
+       "last": "2026-11-03",
+       "builds": [
+        178,
+        178
+       ]
+      }
+     }
+    }
+   }
+  },
+  "orbitals": {
+   "name": "Orbitals",
+   "ids": [
+    "040004F027560000"
+   ],
+   "forks": {
+    "banana-native": {
+     "name": "Banana Native",
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 1
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 10,
+       "good": 2,
+       "mid": 7,
+       "bad": 1,
+       "low": 0.057,
+       "high": 0.51,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 10
+       },
+       "last": "2026-11-28",
+       "builds": [
+        160,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 5,
+       "good": 0,
+       "mid": 5,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.434,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 5
+       },
+       "last": "2026-11-28",
+       "builds": [
+        160,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 4,
+       "good": 2,
+       "mid": 1,
+       "bad": 1,
+       "low": 0.15,
+       "high": 0.85,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 4
+       },
+       "last": "2026-11-26",
+       "builds": [
+        160,
+        410
+       ]
+      },
+      "Apple": {
+       "n": 1,
+       "good": 0,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-26",
+       "builds": [
+        410,
+        410
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 14,
+       "good": 2,
+       "mid": 7,
+       "bad": 5,
+       "low": 0.04,
+       "high": 0.399,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 14
+       },
+       "last": "2026-11-28",
+       "builds": [
+        88,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 8,
+       "good": 0,
+       "mid": 5,
+       "bad": 3,
+       "low": 0.0,
+       "high": 0.324,
+       "verdict": "fails",
+       "sources": {
+        "lichii-site": 8
+       },
+       "last": "2026-11-28",
+       "builds": [
+        88,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 5,
+       "good": 2,
+       "mid": 1,
+       "bad": 2,
+       "low": 0.118,
+       "high": 0.769,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 5
+       },
+       "last": "2026-11-26",
+       "builds": [
+        93,
+        410
+       ]
+      },
+      "Apple": {
+       "n": 1,
+       "good": 0,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-26",
+       "builds": [
+        410,
+        410
+       ]
+      }
+     },
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 1
+     }
+    },
+    "orchid": {
+     "name": "Orchid",
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 2
+     }
+    }
+   }
+  },
+  "pokemon-legends-z-a": {
+   "name": "Pokémon Legends: Z-A",
+   "ids": [
+    "0100F43008C44000"
+   ],
+   "forks": {
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 4,
+       "good": 1,
+       "mid": 2,
+       "bad": 1,
+       "low": 0.046,
+       "high": 0.699,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 4
+       },
+       "last": "2026-11-16",
+       "builds": [
+        160,
+        228
+       ]
+      },
+      "NVIDIA": {
+       "n": 3,
+       "good": 0,
+       "mid": 2,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.562,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 3
+       },
+       "last": "2026-11-14",
+       "builds": [
+        160,
+        177
+       ]
+      },
+      "Intel": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-16",
+       "builds": [
+        228,
+        228
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 9,
+       "good": 3,
+       "mid": 3,
+       "bad": 3,
+       "low": 0.121,
+       "high": 0.646,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 9
+       },
+       "last": "2026-11-16",
+       "builds": [
+        88,
+        228
+       ]
+      },
+      "NVIDIA": {
+       "n": 5,
+       "good": 0,
+       "mid": 3,
+       "bad": 2,
+       "low": 0.0,
+       "high": 0.434,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 5
+       },
+       "last": "2026-11-14",
+       "builds": [
+        116,
+        177
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-08",
+       "builds": [
+        117,
+        117
+       ]
+      },
+      "Intel": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-16",
+       "builds": [
+        228,
+        228
+       ]
+      }
+     }
+    }
+   }
+  },
+  "pokemon-pokopia": {
+   "name": "Pokémon Pokopia",
+   "ids": [
+    "0400A3A01EE4C000"
+   ],
+   "forks": {
+    "banana-native": {
+     "name": "Banana Native",
+     "problems": {
+      "open": 7,
+      "openRecent": 6,
+      "fixed": 24
+     }
+    },
+    "eglantine": {
+     "name": "Eglantine",
+     "all": {
+      "any": {
+       "n": 3,
+       "good": 2,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.208,
+       "high": 0.939,
+       "verdict": "unsure",
+       "sources": {
+        "eg-wiki": 1,
+        "wf-reports": 2
+       },
+       "last": "2026-11-04",
+       "builds": [
+        135,
+        212
+       ]
+      },
+      "NVIDIA": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": "2026-11-02",
+       "builds": [
+        135,
+        135
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": "2026-11-04",
+       "builds": [
+        212,
+        212
+       ]
+      }
+     },
+     "problems": {
+      "open": 1,
+      "openRecent": 0,
+      "fixed": 7
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 19,
+       "good": 16,
+       "mid": 0,
+       "bad": 3,
+       "low": 0.624,
+       "high": 0.945,
+       "verdict": "works",
+       "sources": {
+        "lichii-site": 19
+       },
+       "last": "2026-12-02",
+       "builds": [
+        117,
+        457
+       ]
+      },
+      "NVIDIA": {
+       "n": 10,
+       "good": 9,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.596,
+       "high": 0.982,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 10
+       },
+       "last": "2026-12-02",
+       "builds": [
+        117,
+        457
+       ]
+      },
+      "AMD": {
+       "n": 8,
+       "good": 7,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.529,
+       "high": 0.978,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 8
+       },
+       "last": "2026-11-30",
+       "builds": [
+        150,
+        410
+       ]
+      },
+      "Apple": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-13",
+       "builds": [
+        160,
+        160
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 25,
+       "good": 21,
+       "mid": 0,
+       "bad": 4,
+       "low": 0.653,
+       "high": 0.936,
+       "verdict": "works",
+       "sources": {
+        "lichii-site": 25
+       },
+       "last": "2026-12-02",
+       "builds": [
+        88,
+        457
+       ]
+      },
+      "NVIDIA": {
+       "n": 14,
+       "good": 12,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.601,
+       "high": 0.96,
+       "verdict": "works",
+       "sources": {
+        "lichii-site": 14
+       },
+       "last": "2026-12-02",
+       "builds": [
+        93,
+        457
+       ]
+      },
+      "AMD": {
+       "n": 9,
+       "good": 8,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.565,
+       "high": 0.98,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 9
+       },
+       "last": "2026-11-30",
+       "builds": [
+        95,
+        410
+       ]
+      },
+      "Apple": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-13",
+       "builds": [
+        160,
+        160
+       ]
+      }
+     },
+     "problems": {
+      "open": 1,
+      "openRecent": 1,
+      "fixed": 2,
+      "NVIDIA": 1
+     }
+    },
+    "orchid": {
+     "name": "Orchid",
+     "problems": {
+      "open": 2,
+      "openRecent": 0,
+      "fixed": 2
+     }
+    },
+    "pokedinner": {
+     "name": "PokeDinner",
+     "all": {
+      "any": {
+       "n": 2,
+       "good": 2,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.342,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 2
+       },
+       "last": "2026-11-01"
+      },
+      "AMD": {
+       "n": 2,
+       "good": 2,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.342,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 2
+       },
+       "last": "2026-11-01"
+      }
+     },
+     "problems": {
+      "open": 9,
+      "openRecent": 0,
+      "fixed": 7,
+      "NVIDIA": 3,
+      "Intel": 1
+     }
+    }
+   }
+  },
+  "pragmata": {
+   "name": "PRAGMATA",
+   "ids": [],
+   "forks": {
+    "banana-native": {
+     "name": "Banana Native",
+     "problems": {
+      "open": 1,
+      "openRecent": 1,
+      "fixed": 0
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-18",
+       "builds": [
+        341,
+        341
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-18",
+       "builds": [
+        341,
+        341
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 2,
+       "good": 0,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-18",
+       "builds": [
+        150,
+        341
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-18",
+       "builds": [
+        341,
+        341
+       ]
+      },
+      "Apple": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-11",
+       "builds": [
+        150,
+        150
+       ]
+      }
+     }
+    }
+   }
+  },
+  "splatoon-raiders": {
+   "name": "Splatoon Raiders",
+   "ids": [
+    "0400380020056000"
+   ],
+   "forks": {
+    "banana-native": {
+     "name": "Banana Native",
+     "problems": {
+      "open": 4,
+      "openRecent": 4,
+      "fixed": 5
+     }
+    },
+    "eglantine": {
+     "name": "Eglantine",
+     "all": {
+      "any": {
+       "n": 2,
+       "good": 1,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.095,
+       "high": 0.905,
+       "verdict": "unsure",
+       "sources": {
+        "eg-wiki": 1,
+        "wf-reports": 1
+       },
+       "last": "2026-11-05",
+       "builds": [
+        206,
+        206
+       ]
+      },
+      "NVIDIA": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": "2026-11-05"
+      }
+     },
+     "problems": {
+      "open": 1,
+      "openRecent": 1,
+      "fixed": 5,
+      "NVIDIA": 1
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 12,
+       "good": 10,
+       "mid": 2,
+       "bad": 0,
+       "low": 0.552,
+       "high": 0.953,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 12
+       },
+       "last": "2026-11-29",
+       "builds": [
+        150,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 8,
+       "good": 7,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.529,
+       "high": 0.978,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 8
+       },
+       "last": "2026-11-29",
+       "builds": [
+        150,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 4,
+       "good": 3,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.301,
+       "high": 0.954,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 4
+       },
+       "last": "2026-11-21",
+       "builds": [
+        228,
+        341
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 24,
+       "good": 20,
+       "mid": 4,
+       "bad": 0,
+       "low": 0.641,
+       "high": 0.933,
+       "verdict": "works",
+       "sources": {
+        "lichii-site": 24
+       },
+       "last": "2026-11-29",
+       "builds": [
+        88,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 15,
+       "good": 14,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.702,
+       "high": 0.988,
+       "verdict": "works",
+       "sources": {
+        "lichii-site": 15
+       },
+       "last": "2026-11-29",
+       "builds": [
+        93,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 6,
+       "good": 5,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.436,
+       "high": 0.97,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 6
+       },
+       "last": "2026-11-21",
+       "builds": [
+        88,
+        341
+       ]
+      },
+      "Intel": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-10",
+       "builds": [
+        130,
+        130
+       ]
+      }
+     }
+    },
+    "pokedinner": {
+     "name": "PokeDinner",
+     "problems": {
+      "open": 2,
+      "openRecent": 0,
+      "fixed": 1,
+      "NVIDIA": 1
+     }
+    }
+   }
+  },
+  "star-fox": {
+   "name": "Star Fox",
+   "ids": [
+    "0400E88025B1A000"
+   ],
+   "forks": {
+    "banana-native": {
+     "name": "Banana Native",
+     "problems": {
+      "open": 2,
+      "openRecent": 2,
+      "fixed": 2
+     }
+    },
+    "eglantine": {
+     "name": "Eglantine",
+     "problems": {
+      "open": 2,
+      "openRecent": 1,
+      "fixed": 1,
+      "NVIDIA": 2
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-28",
+       "builds": [
+        410,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-28",
+       "builds": [
+        410,
+        410
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 4,
+       "good": 3,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.301,
+       "high": 0.954,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 4
+       },
+       "last": "2026-11-28",
+       "builds": [
+        93,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 3,
+       "good": 2,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.208,
+       "high": 0.939,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 3
+       },
+       "last": "2026-11-28",
+       "builds": [
+        93,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-09",
+       "builds": [
+        125,
+        125
+       ]
+      }
+     },
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 3
+     }
+    },
+    "orchid": {
+     "name": "Orchid",
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 3
+     }
+    },
+    "pokedinner": {
+     "name": "PokeDinner",
+     "problems": {
+      "open": 1,
+      "openRecent": 0,
+      "fixed": 0,
+      "NVIDIA": 1
+     }
+    }
+   }
+  },
+  "super-mario-bros-wonder": {
+   "name": "Super Mario Bros. Wonder",
+   "ids": [
+    "010015100B514000"
+   ],
+   "forks": {
+    "banana-native": {
+     "name": "Banana Native",
+     "problems": {
+      "open": 3,
+      "openRecent": 3,
+      "fixed": 2
+     }
+    },
+    "eglantine": {
+     "name": "Eglantine",
+     "problems": {
+      "open": 1,
+      "openRecent": 0,
+      "fixed": 1
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 15,
+       "good": 7,
+       "mid": 1,
+       "bad": 7,
+       "low": 0.248,
+       "high": 0.699,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 15
+       },
+       "last": "2026-11-28",
+       "builds": [
+        160,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 14,
+       "good": 6,
+       "mid": 1,
+       "bad": 7,
+       "low": 0.214,
+       "high": 0.674,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 14
+       },
+       "last": "2026-11-28",
+       "builds": [
+        160,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-24",
+       "builds": [
+        386,
+        386
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 18,
+       "good": 9,
+       "mid": 1,
+       "bad": 8,
+       "low": 0.29,
+       "high": 0.71,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 18
+       },
+       "last": "2026-11-28",
+       "builds": [
+        88,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 16,
+       "good": 7,
+       "mid": 1,
+       "bad": 8,
+       "low": 0.231,
+       "high": 0.668,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 16
+       },
+       "last": "2026-11-28",
+       "builds": [
+        125,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 2,
+       "good": 2,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.342,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-24",
+       "builds": [
+        88,
+        386
+       ]
+      }
+     },
+     "problems": {
+      "open": 1,
+      "openRecent": 0,
+      "fixed": 0,
+      "NVIDIA": 1
+     }
+    },
+    "orchid": {
+     "name": "Orchid",
+     "all": {
+      "any": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": null
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": null
+      }
+     },
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 2
+     }
+    }
+   }
+  },
+  "super-smash-bros-ultimate": {
+   "name": "Super Smash Bros. Ultimate",
+   "ids": [],
+   "forks": {
+    "eglantine": {
+     "name": "Eglantine",
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 1
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "problems": {
+      "open": 1,
+      "openRecent": 0,
+      "fixed": 0,
+      "NVIDIA": 1
+     }
+    }
+   }
+  },
+  "the-duskbloods": {
+   "name": "The Duskbloods",
+   "ids": [],
+   "forks": {
+    "lichii": {
+     "name": "Lichii",
+     "all": {
+      "any": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-06",
+       "builds": [
+        93,
+        93
+       ]
+      },
+      "NVIDIA": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-06",
+       "builds": [
+        93,
+        93
+       ]
+      }
+     }
+    }
+   }
+  },
+  "the-legend-of-zelda-breath-of-the-wild": {
+   "name": "The Legend of Zelda: Breath of the Wild",
+   "ids": [
+    "01007EF00011E000"
+   ],
+   "forks": {
+    "lichii": {
+     "name": "Lichii",
+     "all": {
+      "any": {
+       "n": 2,
+       "good": 0,
+       "mid": 2,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-10",
+       "builds": [
+        93,
+        130
+       ]
+      },
+      "NVIDIA": {
+       "n": 2,
+       "good": 0,
+       "mid": 2,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-10",
+       "builds": [
+        93,
+        130
+       ]
+      }
+     }
+    }
+   }
+  },
+  "the-legend-of-zelda-ocarina-of-time": {
+   "name": "The Legend of Zelda: Ocarina of Time",
+   "ids": [
+    "0400486024DEC000"
+   ],
+   "forks": {
+    "banana-native": {
+     "name": "Banana Native",
+     "problems": {
+      "open": 32,
+      "openRecent": 32,
+      "fixed": 106
+     }
+    },
+    "eglantine": {
+     "name": "Eglantine",
+     "all": {
+      "any": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": "2026-11-05"
+      },
+      "AMD": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 1
+       },
+       "last": "2026-11-05"
+      }
+     },
+     "problems": {
+      "open": 1,
+      "openRecent": 1,
+      "fixed": 6
+     }
+    },
+    "fritchii": {
+     "name": "Fritchii",
+     "recent": {
+      "any": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-12"
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-12"
+      }
+     },
+     "all": {
+      "any": {
+       "n": 7,
+       "good": 2,
+       "mid": 4,
+       "bad": 1,
+       "low": 0.082,
+       "high": 0.641,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 7
+       },
+       "last": "2026-11-12"
+      },
+      "NVIDIA": {
+       "n": 3,
+       "good": 1,
+       "mid": 1,
+       "bad": 1,
+       "low": 0.061,
+       "high": 0.792,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 3
+       },
+       "last": "2026-11-11"
+      },
+      "AMD": {
+       "n": 4,
+       "good": 1,
+       "mid": 3,
+       "bad": 0,
+       "low": 0.046,
+       "high": 0.699,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 4
+       },
+       "last": "2026-11-12"
+      }
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 99,
+       "good": 80,
+       "mid": 12,
+       "bad": 7,
+       "low": 0.72,
+       "high": 0.874,
+       "verdict": "works",
+       "sources": {
+        "lichii-site": 99
+       },
+       "last": "2026-12-01",
+       "builds": [
+        4,
+        457
+       ]
+      },
+      "NVIDIA": {
+       "n": 48,
+       "good": 39,
+       "mid": 4,
+       "bad": 5,
+       "low": 0.681,
+       "high": 0.898,
+       "verdict": "works",
+       "sources": {
+        "lichii-site": 48
+       },
+       "last": "2026-12-01",
+       "builds": [
+        4,
+        457
+       ]
+      },
+      "AMD": {
+       "n": 43,
+       "good": 35,
+       "mid": 6,
+       "bad": 2,
+       "low": 0.674,
+       "high": 0.903,
+       "verdict": "works",
+       "sources": {
+        "lichii-site": 43
+       },
+       "last": "2026-11-30",
+       "builds": [
+        125,
+        410
+       ]
+      },
+      "Apple": {
+       "n": 1,
+       "good": 0,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-16",
+       "builds": [
+        228,
+        228
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 452,
+       "good": 248,
+       "mid": 133,
+       "bad": 71,
+       "low": 0.503,
+       "high": 0.594,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 445,
+        "wf-reports": 7
+       },
+       "last": "2026-12-01",
+       "builds": [
+        4,
+        457
+       ]
+      },
+      "NVIDIA": {
+       "n": 224,
+       "good": 143,
+       "mid": 55,
+       "bad": 26,
+       "low": 0.574,
+       "high": 0.698,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 220,
+        "wf-reports": 4
+       },
+       "last": "2026-12-01",
+       "builds": [
+        4,
+        457
+       ]
+      },
+      "AMD": {
+       "n": 154,
+       "good": 75,
+       "mid": 46,
+       "bad": 33,
+       "low": 0.409,
+       "high": 0.565,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 152,
+        "wf-reports": 2
+       },
+       "last": "2026-11-30",
+       "builds": [
+        80,
+        410
+       ]
+      },
+      "Intel": {
+       "n": 10,
+       "good": 0,
+       "mid": 6,
+       "bad": 4,
+       "low": 0.0,
+       "high": 0.278,
+       "verdict": "fails",
+       "sources": {
+        "lichii-site": 10
+       },
+       "last": "2026-11-11",
+       "builds": [
+        17,
+        150
+       ]
+      },
+      "Apple": {
+       "n": 14,
+       "good": 3,
+       "mid": 7,
+       "bad": 4,
+       "low": 0.076,
+       "high": 0.476,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 14
+       },
+       "last": "2026-11-16",
+       "builds": [
+        88,
+        228
+       ]
+      }
+     },
+     "problems": {
+      "open": 20,
+      "openRecent": 8,
+      "fixed": 70,
+      "NVIDIA": 13,
+      "AMD": 3,
+      "Intel": 1
+     }
+    },
+    "orchid": {
+     "name": "Orchid",
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 22
+     }
+    },
+    "selevet": {
+     "name": "Selevet Eglantine",
+     "all": {
+      "any": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-08"
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-08"
+      }
+     }
+    }
+   }
+  },
+  "trails-in-the-sky-2nd-chapter-nintendo-switch-2-edition": {
+   "name": "Trails in the Sky 2nd Chapter – Nintendo Switch 2 Edition",
+   "ids": [],
+   "forks": {
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-18",
+       "builds": [
+        341,
+        341
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-18",
+       "builds": [
+        341,
+        341
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-18",
+       "builds": [
+        341,
+        341
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-18",
+       "builds": [
+        341,
+        341
+       ]
+      }
+     }
+    }
+   }
+  },
+  "xenoblade-chronicles-2": {
+   "name": "Xenoblade Chronicles 2",
+   "ids": [
+    "0100E95004038000"
+   ],
+   "forks": {
+    "eglantine": {
+     "name": "Eglantine",
+     "problems": {
+      "open": 1,
+      "openRecent": 0,
+      "fixed": 0
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 5,
+       "good": 0,
+       "mid": 4,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.434,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 5
+       },
+       "last": "2026-11-27",
+       "builds": [
+        341,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 4,
+       "good": 0,
+       "mid": 3,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.49,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 4
+       },
+       "last": "2026-11-27",
+       "builds": [
+        341,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 0,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-26",
+       "builds": [
+        410,
+        410
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 7,
+       "good": 0,
+       "mid": 4,
+       "bad": 3,
+       "low": 0.0,
+       "high": 0.354,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 7
+       },
+       "last": "2026-11-27",
+       "builds": [
+        95,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 4,
+       "good": 0,
+       "mid": 3,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.49,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 4
+       },
+       "last": "2026-11-27",
+       "builds": [
+        341,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 2,
+       "good": 0,
+       "mid": 1,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-26",
+       "builds": [
+        95,
+        410
+       ]
+      }
+     },
+     "problems": {
+      "open": 2,
+      "openRecent": 0,
+      "fixed": 0,
+      "NVIDIA": 2
+     }
+    },
+    "orchid": {
+     "name": "Orchid",
+     "problems": {
+      "open": 1,
+      "openRecent": 1,
+      "fixed": 1,
+      "NVIDIA": 1
+     }
+    }
+   }
+  },
+  "xenoblade-chronicles-definitive-edition-nintendo-switch-2-edition": {
+   "name": "Xenoblade Chronicles: Definitive Edition – Nintendo Switch 2 Edition",
+   "ids": [],
+   "forks": {
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 6,
+       "good": 0,
+       "mid": 3,
+       "bad": 3,
+       "low": 0.0,
+       "high": 0.39,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 6
+       },
+       "last": "2026-11-28",
+       "builds": [
+        228,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 5,
+       "good": 0,
+       "mid": 3,
+       "bad": 2,
+       "low": 0.0,
+       "high": 0.434,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 5
+       },
+       "last": "2026-11-28",
+       "builds": [
+        228,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-16",
+       "builds": [
+        228,
+        228
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 6,
+       "good": 0,
+       "mid": 3,
+       "bad": 3,
+       "low": 0.0,
+       "high": 0.39,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 6
+       },
+       "last": "2026-11-28",
+       "builds": [
+        228,
+        410
+       ]
+      },
+      "NVIDIA": {
+       "n": 5,
+       "good": 0,
+       "mid": 3,
+       "bad": 2,
+       "low": 0.0,
+       "high": 0.434,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 5
+       },
+       "last": "2026-11-28",
+       "builds": [
+        228,
+        410
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 0,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-16",
+       "builds": [
+        228,
+        228
+       ]
+      }
+     }
+    }
+   }
+  },
+  "xenoblade-chronicles-x-definitive-edition-nintendo-switch-2-edition": {
+   "name": "Xenoblade Chronicles X: Definitive Edition – Nintendo Switch 2 Edition",
+   "ids": [],
+   "forks": {
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 3,
+       "good": 0,
+       "mid": 2,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.562,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 3
+       },
+       "last": "2026-11-24",
+       "builds": [
+        341,
+        386
+       ]
+      },
+      "NVIDIA": {
+       "n": 2,
+       "good": 0,
+       "mid": 1,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-21",
+       "builds": [
+        341,
+        366
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 0,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-24",
+       "builds": [
+        386,
+        386
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 3,
+       "good": 0,
+       "mid": 2,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.562,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 3
+       },
+       "last": "2026-11-24",
+       "builds": [
+        341,
+        386
+       ]
+      },
+      "NVIDIA": {
+       "n": 2,
+       "good": 0,
+       "mid": 1,
+       "bad": 1,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 2
+       },
+       "last": "2026-11-21",
+       "builds": [
+        341,
+        366
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 0,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-24",
+       "builds": [
+        386,
+        386
+       ]
+      }
+     }
+    }
+   }
+  },
+  "yoshi-and-the-mysterious-book": {
+   "name": "Yoshi and the Mysterious Book",
+   "ids": [
+    "0400245021D2C000"
+   ],
+   "forks": {
+    "banana-native": {
+     "name": "Banana Native",
+     "problems": {
+      "open": 2,
+      "openRecent": 2,
+      "fixed": 0
+     }
+    },
+    "eglantine": {
+     "name": "Eglantine",
+     "all": {
+      "any": {
+       "n": 2,
+       "good": 0,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 2
+       },
+       "last": "2026-11-05",
+       "builds": [
+        202,
+        202
+       ]
+      },
+      "AMD": {
+       "n": 2,
+       "good": 0,
+       "mid": 0,
+       "bad": 2,
+       "low": 0.0,
+       "high": 0.658,
+       "verdict": "unsure",
+       "sources": {
+        "wf-reports": 2
+       },
+       "last": "2026-11-05",
+       "builds": [
+        202,
+        202
+       ]
+      }
+     }
+    },
+    "lichii": {
+     "name": "Lichii",
+     "recent": {
+      "any": {
+       "n": 3,
+       "good": 2,
+       "mid": 0,
+       "bad": 1,
+       "low": 0.208,
+       "high": 0.939,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 3
+       },
+       "last": "2026-11-26",
+       "builds": [
+        177,
+        386
+       ]
+      },
+      "AMD": {
+       "n": 1,
+       "good": 1,
+       "mid": 0,
+       "bad": 0,
+       "low": 0.207,
+       "high": 1.0,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-25",
+       "builds": [
+        386,
+        386
+       ]
+      }
+     },
+     "all": {
+      "any": {
+       "n": 9,
+       "good": 2,
+       "mid": 3,
+       "bad": 4,
+       "low": 0.063,
+       "high": 0.547,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 9
+       },
+       "last": "2026-11-26",
+       "builds": [
+        93,
+        386
+       ]
+      },
+      "NVIDIA": {
+       "n": 1,
+       "good": 0,
+       "mid": 1,
+       "bad": 0,
+       "low": 0.0,
+       "high": 0.793,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 1
+       },
+       "last": "2026-11-07"
+      },
+      "AMD": {
+       "n": 4,
+       "good": 1,
+       "mid": 1,
+       "bad": 2,
+       "low": 0.046,
+       "high": 0.699,
+       "verdict": "unsure",
+       "sources": {
+        "lichii-site": 4
+       },
+       "last": "2026-11-25",
+       "builds": [
+        93,
+        386
+       ]
+      }
+     },
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 1
+     }
+    },
+    "orchid": {
+     "name": "Orchid",
+     "problems": {
+      "open": 0,
+      "openRecent": 0,
+      "fixed": 4
+     }
+    }
+   }
+  }
+ },
+ "generated": "2026-12-02T23:04Z"
+}
