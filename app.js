@@ -136,7 +136,7 @@ function srcList(src) {
 }
 function statLine(x) {
   const fr = LANG === 'fr';
-  const share = fr ? `${pct(x.good / x.n)} % jouable ou parfait (entre ${pct(x.low)} et ${pct(x.high)} %)` : `${pct(x.good / x.n)} % playable or perfect (between ${pct(x.low)} and ${pct(x.high)} %)`;
+  const share = fr ? `${pct(x.share ?? x.good / x.n)} % jouable ou parfait (entre ${pct(x.low)} et ${pct(x.high)} %)` : `${pct(x.share ?? x.good / x.n)} % playable or perfect (between ${pct(x.low)} and ${pct(x.high)} %)`;
   const n = fr ? `${x.n} rapport${x.n > 1 ? 's' : ''}` : `${x.n} report${x.n > 1 ? 's' : ''}`;
   const b = x.builds ? ` · ${t('builds')} ${x.builds[0] === x.builds[1] ? x.builds[0] : x.builds.join('–')}` : '';
   return `${share} · ${n}${b}`;
@@ -163,7 +163,7 @@ function statsHtml(g) {
     if (!r && !a && !p) return '';
     const v = r ? VERDICT[r.verdict] : VERDICT.unsure;
     const head = r
-      ? `<p><span class="pill o-${v[1]}">${esc(t(v[0]))}</span></p>${barHtml({ Perfect: 0, Playable: r.good, Runs: r.mid, Loads: 0, Unplayable: r.bad })}<p class="meta">${esc(statLine(r))} · ${esc(t('last report'))} ${esc(ago(Date.parse(r.last)))}</p><p class="meta">${esc(t('Sources'))}${fr ? ' : ' : ': '}${esc(srcList(r.sources))}</p>`
+      ? `<p><span class="pill o-${v[1]}">${esc(t(v[0]))}</span></p>${barHtml({ Perfect: 0, Playable: r.good, Runs: r.mid, Loads: 0, Unplayable: r.bad })}<p class="meta">${esc(statLine(r))} · ${esc(t('last report'))} ${esc(ago(Date.parse(r.last)))}</p>${e.latest ? `<p class="meta">${esc(fr ? `Dernier build (${e.latest.build}) : ${e.latest.good} bon${e.latest.good > 1 ? 's' : ''} sur ${e.latest.n}` : `Latest build (${e.latest.build}): ${e.latest.good} good of ${e.latest.n}`)}</p>` : ''}<p class="meta">${esc(t('Sources'))}${fr ? ' : ' : ': '}${esc(srcList(r.sources))}</p>`
       : `<p class="meta">${esc(fr ? `Aucun rapport ces ${STATS.recentDays} derniers jours` : `No report in the last ${STATS.recentDays} days`)}${GPU ? esc(fr ? ` avec une carte ${GPU}` : ` with a ${GPU} card`) : ''}.</p>`;
     const older = a && (!r || a.n > r.n) ? `<p class="meta">${esc(fr ? 'Depuis le début' : 'Since the start')}${fr ? ' : ' : ': '}${esc(statLine(a))}</p>` : '';
     const probs = p && p.open ? `<p class="meta o-Loads">${esc(fr ? `${p.open} problème${p.open > 1 ? 's' : ''} ouvert${p.open > 1 ? 's' : ''} signalé${p.open > 1 ? 's' : ''}` : `${p.open} open problem${p.open > 1 ? 's' : ''} reported`)}${GPU && p[GPU] ? esc(fr ? `, dont ${p[GPU]} avec une carte ${GPU}` : `, ${p[GPU]} with a ${GPU} card`) : ''}${p.fixed ? esc(fr ? ` · ${p.fixed} corrigé${p.fixed > 1 ? 's' : ''}` : ` · ${p.fixed} fixed`) : ''}</p>` : '';
@@ -171,8 +171,8 @@ function statsHtml(g) {
   }).join('');
   if (!rows) return '';
   const rule = fr
-    ? `Calculé à partir de toutes les sources, sur les ${STATS.recentDays} derniers jours, en comptant un rapport par personne et par build. « Fiable : jouable » quand même le bas de la fourchette dépasse ${pct(STATS.worksLow)} %, « Fiable : ne marche pas » quand le haut reste sous ${pct(STATS.failsHigh)} %, et seulement à partir de ${STATS.minReports} rapports. La fourchette est l'intervalle de confiance à 95 %.`
-    : `Counted from every source, over the last ${STATS.recentDays} days, one report per person and build. "Reliable: playable" when even the low end of the range is above ${pct(STATS.worksLow)} %, "Reliable: does not work" when the high end stays under ${pct(STATS.failsHigh)} %, and only from ${STATS.minReports} reports. The range is the 95 % confidence interval.`;
+    ? `Calculé à partir de toutes les sources, sur les ${STATS.recentDays} derniers jours, en comptant un rapport par personne et par build. Les derniers builds de chaque émulateur comptent le plus : chaque build plus ancien compte ${pct(1 - (STATS.buildDecay || 1))} % de moins que le suivant. « Fiable : jouable » quand même le bas de la fourchette dépasse ${pct(STATS.worksLow)} %, « Fiable : ne marche pas » quand le haut reste sous ${pct(STATS.failsHigh)} %, et seulement à partir de ${STATS.minReports} rapports. La fourchette est l'intervalle de confiance à 95 %.`
+    : `Counted from every source, over the last ${STATS.recentDays} days, one report per person and build. The latest builds of each emulator count most: each older build counts ${pct(1 - (STATS.buildDecay || 1))} % less than the one after it. "Reliable: playable" when even the low end of the range is above ${pct(STATS.worksLow)} %, "Reliable: does not work" when the high end stays under ${pct(STATS.failsHigh)} %, and only from ${STATS.minReports} reports. The range is the 95 % confidence interval.`;
   return `<h3>${esc(t('Results per emulator'))}</h3><div class="tools"><div class="seg" id="gpu">${gpuBtns}</div>${STATS.generated ? `<span class="meta">${esc(t('Updated'))} ${esc(ago(Date.parse(STATS.generated)))}</span>` : ''}</div><div class="card">${rows}<p class="meta">${esc(rule)} <a href="#/stats">${esc(t('Statistics'))}</a></p></div>`;
 }
 

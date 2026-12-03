@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '17 */2 * * *'
   workflow_dispatch:
+    inputs:
+      full:
+        description: Read every source in full
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -17,14 +22,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test the counting
+        run: python3 tools/test_stats.py
+      - name: Restore what the last run read
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .state
+          key: stats-state-v1-${{ github.run_id }}
+          restore-keys: stats-state-v1-
+      # Only what is new since the last run; every source in full once a day.
+      - name: Count the reports of every source
+        id: stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATE_DIR: .state
+          STATE_KEY: ${{ secrets.STATE_KEY }}
+          FULL: ${{ inputs.full && '1' || '' }}
+        run: python3 tools/stats.py
+      - name: Keep what this run read
+        if: hashFiles('.state/stats-state.json') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .state
+          key: stats-state-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Read when each project last changed
+        if: steps.stats.outputs.full == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/projects.py
-      - name: Count the reports of every source
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 tools/stats.py
       - name: Save the changes
         run: |
           git diff --quiet data/projects.json data/stats.json && exit 0
