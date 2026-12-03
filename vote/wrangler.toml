@@ -1,0 +1,14 @@
+name = "nx2-vote"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+send_metrics = false
+
+# Old votes go once a day.
+[triggers]
+crons = ["23 3 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nx2-vote"
+database_id = "2650e9d2-9b93-4a48-9dbb-b1e815020bce"

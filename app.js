@@ -13,7 +13,7 @@ const FR = {
   'Hardware': 'Matériel', 'every machine': 'tous les matériels', 'Latest build': 'Dernier build', 'Playable per build': 'Jouables par build',
   'No data for this game.': 'Pas de données pour ce jeu.', 'All games': 'Tous les jeux', 'Sources': 'Sources', 'Updated': 'Mis à jour',
   'Source': 'Source', 'Read': 'Lus', 'Used': 'Utilisés', 'Not reachable at the last update': 'Injoignable à la dernière mise à jour',
-  'Lichii report site': 'Site de rapports Lichii', 'Eglantine wiki': 'Wiki Eglantine', 'wichforks reports': 'Rapports wichforks', 'Players (NX2 Launcher)': 'Joueurs (NX2 Launcher)',
+  'Lichii report site': 'Site de rapports Lichii', 'Eglantine wiki': 'Wiki Eglantine', 'wichforks reports': 'Rapports wichforks', 'NX2 Launcher votes': 'Votes de NX2 Launcher',
   'How it is worked out': 'Comment c\'est calculé', 'today': 'aujourd\'hui', 'yesterday': 'hier',
   'This game is not in the reports yet.': 'Ce jeu n\'est pas encore dans les rapports.',
 };

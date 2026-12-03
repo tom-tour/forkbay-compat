@@ -12,11 +12,16 @@ One question: **is this game playable with this build of this emulator, on this 
 
 | Source | What is read |
 |---|---|
+| [NX2 Launcher](https://github.com/tom-tour/nx2-launcher) votes | After a game, its players say whether it went well, so-so or not at all: game, emulator, exact build, card maker, system |
 | [Lichii report site](https://lichii.zortos.me/reports) | Every report: game, build, graphics card, system, result |
 | [Eglantine wiki](https://github.com/Eglantine-Community/Eglantine/wiki/Game-Compatibility) | Its compatibility table |
 | [wichforks](https://github.com/riyadhHDA/wichforks) | The reports it gathered that name an emulator |
 
 Issues are not counted: nobody opens an issue to say a game works, so they cannot tell how often it does.
+
+### The votes
+
+[vote/](vote/) is the Cloudflare Worker that receives them (D1 database). It keeps one vote per player, game, emulator and build: a new one replaces the last. A player is a random id drawn by NX2 Launcher, of which only a hash is kept; the address is never kept (only a salted hash for the day, against floods, deleted with the day). Votes older than 90 days go. It publishes counts only, at `/v1/votes.json`. Deploy: `wrangler d1 execute nx2-vote --remote --file vote/schema.sql`, then `wrangler deploy` from `vote/`.
 
 ## How it is worked out
 
@@ -43,11 +48,16 @@ Une seule question : **ce jeu est-il jouable avec ce build de cet émulateur, su
 
 | Source | Ce qui est lu |
 |---|---|
+| Votes de [NX2 Launcher](https://github.com/tom-tour/nx2-launcher) | Après une partie, ses joueurs disent si elle s'est bien passée, moyennement ou pas du tout : jeu, émulateur, build exact, marque de carte, système |
 | [Site de rapports Lichii](https://lichii.zortos.me/reports) | Chaque rapport : jeu, build, carte graphique, système, résultat |
 | [Wiki Eglantine](https://github.com/Eglantine-Community/Eglantine/wiki/Game-Compatibility) | Son tableau de compatibilité |
 | [wichforks](https://github.com/riyadhHDA/wichforks) | Les rapports qu'il a réunis et qui nomment un émulateur |
 
 Les tickets ne sont pas comptés : personne n'ouvre de ticket pour dire qu'un jeu marche, ils ne disent donc pas à quelle fréquence il marche.
+
+### Les votes
+
+[vote/](vote/) est le Worker Cloudflare qui les reçoit (base D1). Il garde un vote par joueur, jeu, émulateur et build : un nouveau remplace le précédent. Un joueur est un identifiant aléatoire tiré par NX2 Launcher, dont seule une empreinte est gardée ; l'adresse n'est jamais gardée (seulement une empreinte salée du jour, contre les abus, effacée avec le jour). Les votes de plus de 90 jours sont supprimés. Il ne publie que des comptes, sur `/v1/votes.json`. Déploiement : `wrangler d1 execute nx2-vote --remote --file vote/schema.sql`, puis `wrangler deploy` depuis `vote/`.
 
 ### Comment c'est calculé
 

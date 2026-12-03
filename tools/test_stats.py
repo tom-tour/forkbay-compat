@@ -35,6 +35,7 @@ class Web:
     def __init__(self):
         self.lichii = []          # newest first
         self.wiki = "| Game Title | a | b | c | d |\n|--|--|--|--|--|\n| Mario Kart World | x | [![]][Playable] | 2026-11-20 | y |\n"
+        self.votes = []           # rows of votes.json
         self.calls = []
 
     def fetch(self, url, etag=None):
@@ -51,6 +52,8 @@ class Web:
                 tag = f'"{hash(self.wiki)}"'
                 return (304, headers(ETag=tag), None) if etag == tag else (200, headers(ETag=tag), self.wiki)
             return 200, headers(), json.dumps({"reports": []})
+        if u.hostname == "nx2-vote.nx2-launcher.workers.dev":
+            return 200, headers(), json.dumps({"v": 1, "rows": self.votes})
         return 200, headers(), "[]"
 
 
@@ -166,6 +169,17 @@ class Counting(Base):
     def test_systems(self):
         for text, want in (("Windows 11 Version 26H2", "Windows"), ("CachyOS", "Linux"), ("SteamOS", "Linux"), ("Android 14", "Android"), ("macOS 15", "macOS"), ("", "")):
             self.assertEqual(stats.os_of(text), want)
+
+    def test_votes_count_with_their_build_and_hardware(self):
+        self.web.votes = [["0100F8F0000A2000", "Some game", "lichii", "457", "NVIDIA", "Windows", "2026-12-02", 3, 1, 0],
+                          ["", "Mario Kart World", "fritchii", "v5.8.4", "AMD", "Linux", "2026-12-01", 0, 0, 2],
+                          ["", "Mario Kart World", "not-an-emulator", "1", "AMD", "Linux", "2026-12-01", 5, 0, 0]]
+        doc = self.run_stats(full=True)
+        cells = doc["games"]["mario-kart-world"]["cells"]
+        self.assertIn(["fritchii", "5.8.4", "AMD", "Linux", "", 0, 0, 2], cells)
+        self.assertFalse([c for c in cells if c[0] == "not-an-emulator"])
+        self.assertIn(["lichii", "457", "NVIDIA", "Windows", "", 3, 1, 0], doc["games"]["some-game"]["cells"])
+        self.assertEqual(doc["sources"]["nx2-votes"]["used"], 6)
 
     def test_reports_that_tie_have_the_same_winner_in_any_order(self):
         self.web.lichii = [lichii(1, name="same", outcome="Playable"), lichii(2, name="same", outcome="Unplayable")]

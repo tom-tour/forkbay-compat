@@ -343,7 +343,28 @@ def src_wichforks(c, prev, full):
     return {"etag": h.get("ETag"), "rows": rows}
 
 
+VOTES = "https://nx2-vote.nx2-launcher.workers.dev/v1/votes.json"
+
+
+def src_votes(c, prev, full):
+    """The votes of NX2 Launcher players (vote/ in this repository): already one per player, game, emulator and build,
+    with the exact build, card maker and system. Only counts come out of it."""
+    doc = get(VOTES) or {}
+    rows = {}
+    for game_id, name, fork, build, gpu, os_name, d, *n in doc.get("rows", []):
+        if fork not in c.forks.names or gpu not in (*GPUS, "") or os_name not in ("Windows", "Linux", "macOS", "Android", ""):
+            continue
+        game = c.games.find(name, game_id) or c.games.find_or_add(name)
+        base = "|".join(map(str, (game_id, fork, build, gpu, os_name, d)))
+        for out, count in zip(("good", "mid", "bad"), n):
+            for i in range(min(int(count or 0), 1000)):
+                k = short_hash(f"{base}|{out}|{i}")
+                rows[k] = report(c, game, fork, build, gpu, os_name, out, day(d + "T12:00:00Z"), who("vote", k))
+    return {"rows": rows}
+
+
 SOURCES = [
+    ("nx2-votes", "NX2 Launcher votes", "https://github.com/tom-tour/nx2-launcher", src_votes),
     ("lichii-site", "Lichii report site", "https://lichii.zortos.me/reports", src_lichii),
     ("eg-wiki", "Eglantine wiki", "https://github.com/Eglantine-Community/Eglantine/wiki/Game-Compatibility", src_eglantine_wiki),
     ("wf-reports", "wichforks reports", "https://github.com/riyadhHDA/wichforks", src_wichforks),
