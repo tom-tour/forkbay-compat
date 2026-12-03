@@ -165,6 +165,8 @@ class Counting(Base):
         self.assertEqual(stats.build_key("Fritchii v5.8.4"), (5, 8, 4))
         self.assertGreater(stats.build_key("v5.10.0"), stats.build_key("v5.9.2"))
         self.assertIsNone(stats.build_key("nightly"))
+        self.assertEqual(stats.build_key("daily-20261109"), (20261109,))
+        self.assertGreater(stats.build_key("Eglantine nightly 20261120"), stats.build_key("daily-20261109"))
 
     def test_systems(self):
         for text, want in (("Windows 11 Version 26H2", "Windows"), ("CachyOS", "Linux"), ("SteamOS", "Linux"), ("Android 14", "Android"), ("macOS 15", "macOS"), ("", "")):

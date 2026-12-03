@@ -2,11 +2,14 @@
 // Worked out from the counts of data/stats.json. The same file is in NX2 Compat (verdict.js) and in NX2 Launcher
 // (ui/js/verdict.js): change both together.
 const Verdict = (() => {
-  // A build as something to order: its number ("build 457", "457"), or its version ("v5.8.4"). null when there is neither.
+  // A build as something to order: its number ("build 457", "457"), its day ("daily-20261109", Eglantine), or its version
+  // ("v5.8.4"). null when there is none of them.
   function buildKey(text) {
     const s = String(text || '').trim();
     if (/^\d+(\.\d+){0,2}$/.test(s)) return s.split('.').map(Number);   // as stats.json writes it
-    let m = s.match(/build[\s_-]*(\d{1,5})/i) || s.match(/^\s*(\d{2,5})\s*$/);
+    let m = s.match(/(?:daily|nightly)[\s_-]*(20\d{6})\b/i);
+    if (m) return [+m[1]];
+    m = s.match(/build[\s_-]*(\d{1,5})/i) || s.match(/^\s*(\d{2,5})\s*$/);
     if (m) return [+m[1]];
     m = s.match(/\bv?(\d{1,4})\.(\d{1,4})(?:\.(\d{1,4}))?\b/i);
     return m ? [+m[1], +m[2], +(m[3] || 0)] : null;

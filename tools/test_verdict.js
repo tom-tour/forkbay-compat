@@ -19,6 +19,8 @@ test('builds are read as stats.json writes them and as emulators name them', () 
   assert.deepStrictEqual(V.buildKey('2'), [2]);
   assert.deepStrictEqual(V.buildKey('Lichii build 457'), [457]);
   assert.deepStrictEqual(V.buildKey('v5.8.4'), [5, 8, 4]);
+  assert.deepStrictEqual(V.buildKey('daily-20261109'), [20261109]);
+  assert.ok(V.buildKey('daily-20261120')[0] > V.buildKey('Eglantine daily 20261109')[0]);
   assert.strictEqual(V.buildKey('nightly'), null);
 });
 

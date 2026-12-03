@@ -183,7 +183,11 @@ def build_number(text):
 
 
 def build_key(text):
-    """A build as something to order: its number, or its version x.y.z (Fritchii). None when there is neither."""
+    """A build as something to order: its number, its day (Eglantine's daily-20261109), or its version x.y.z (Fritchii).
+    None when there is none of them."""
+    d = re.search(r"(?:daily|nightly)[\s_-]*(20\d{6})\b", text or "", re.I)
+    if d:
+        return (int(d.group(1)),)
     n = build_number(text)
     if n is not None:
         return (n,)
