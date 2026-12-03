@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Reads every source of reports, puts them in one shape, and counts them: per game, per emulator, per graphics card maker.
+"""Answers one question: is this game playable with this build of this emulator, on this hardware ?
 
-Writes data/stats.json. Only numbers are kept: no text, name or link of a report leaves its source.
-A share of good results is given with its 95 % range (Wilson): a verdict is only written when the range is narrow enough.
-The latest builds of an emulator count most: each older build counts 30 % less than the one after it.
+Every source of reports is turned into the same line (game, emulator, build, graphics card maker, system, result, date,
+person) and counted into data/stats.json, one count per game, emulator, build, card maker and system. Only numbers are
+kept: no text, name or link of a report leaves its source. The verdict is worked out from these counts by verdict.js,
+the same file in NX2 Launcher, for the build and the hardware of whoever looks.
 
 Run every 2 hours by .github/workflows/daily.yml. Each run only reads what is new since the last one, from a state kept
 between runs (.state/, never published: hashes and reduced results only); once a day, every source is read in full.
@@ -12,7 +13,6 @@ import gzip
 import hashlib
 import hmac
 import json
-import math
 import os
 import re
 import ssl
@@ -31,18 +31,16 @@ CTX = None             # made on the first request
 NOW = datetime.now(timezone.utc)
 GPUS = ("NVIDIA", "AMD", "Intel", "Apple")
 
-MAX_DAYS = 60            # older reports are not counted for the verdict
-BUILD_DECAY = 0.70       # a build counts this much of the build after it
-AGE_STEP = 7.0           # a report without a build loses BUILD_DECAY every AGE_STEP days
-MIN_EFFECTIVE = 5        # below this many reports (weighted), no verdict
-WORKS_LOW = 0.60         # the low end of the range of good results must reach this for "works"
-FAILS_HIGH = 0.35        # the high end must stay under this for "does not work"
-PROBLEM_DAYS = 21        # an open problem is "recent" this long
+MAX_DAYS = 60            # older reports are not counted
+# How verdict.js weighs and judges the counts (written into stats.json, read from there).
+METHOD = {"buildDecay": 0.70,   # a build counts this much of the build next to it
+          "ageStep": 7,         # a report without a build loses buildDecay every ageStep days
+          "minReports": 5,      # below this many reports (weighted), no verdict
+          "worksLow": 0.60,     # the low end of the range of good results must reach this for "works"
+          "failsHigh": 0.35}    # the high end must stay under this for "does not work"
 
 STATE_V = 1
 MAX_INC_PAGES = 5        # more new pages than this on a run: read the source in full
-MARGIN = timedelta(minutes=15)
-SEARCH_MARGIN = timedelta(hours=2)   # the GitHub search index lags behind
 FULL_HOUR = 3            # the full read of the day happens on the first run from this hour (UTC)
 REQUESTS = Counter()
 
@@ -86,17 +84,6 @@ def get(url, kind="json"):
 def fold(s):
     s = unicodedata.normalize("NFD", str(s or "")).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
-
-
-def form_fields(body):
-    """The "### Label" sections of a GitHub issue form."""
-    out, body = {}, body or ""
-    marks = [(m.group(1).strip().lower(), m.start(), m.end()) for m in re.finditer(r"^###\s+(.+?)\s*$", body, re.M)]
-    for i, (k, _, end) in enumerate(marks):
-        v = body[end: marks[i + 1][1] if i + 1 < len(marks) else len(body)]
-        v = re.sub(r"```.*?```", "", v, flags=re.S).strip()
-        out[k] = "" if v == "_No response_" else v
-    return out
 
 
 # --- Matching games, emulators and cards ---
@@ -177,6 +164,19 @@ def gpu_maker(text):
     return ""
 
 
+def os_of(text):
+    o = (text or "").lower()
+    if not o.strip():
+        return ""
+    if "android" in o:
+        return "Android"
+    if "windows" in o:
+        return "Windows"
+    if re.search(r"mac ?os|darwin|osx", o):
+        return "macOS"
+    return "Linux"   # SteamOS, CachyOS, Arch, Bazzite, Ubuntu...
+
+
 def build_number(text):
     m = re.search(r"build[\s_-]*(\d{1,5})|^\s*(\d{2,5})\s*$", text or "", re.I)
     return int(m.group(1) or m.group(2)) if m else None
@@ -231,8 +231,8 @@ def outcome_of(text):
 
 
 # --- Reduced rows: what the state keeps (no text, no name) ---
-def report(c, game, fork, build, gpu, out, date, w):
-    row = {"g": game, "f": fork, "gpu": gpu, "o": out, "t": iso(date), "w": w}
+def report(c, game, fork, build, gpu, os_name, out, date, w):
+    row = {"g": game, "f": fork, "gpu": gpu, "os": os_name, "o": out, "t": iso(date), "w": w}
     key = build_key(build)
     if key:
         row["b"] = list(key)
@@ -241,15 +241,6 @@ def report(c, game, fork, build, gpu, out, date, w):
     if game and game in c.games.others:
         row["gn"] = c.games.others[game]
     return row
-
-
-def problem(game, fork, gpu, is_open, date):
-    return {"g": game, "f": fork, "gpu": gpu, "open": is_open, "t": iso(date)}
-
-
-def since(prev, margin):
-    at = day(prev.get("at")) if prev.get("at") else None
-    return iso(at - margin) if at else None
 
 
 def today():
@@ -265,7 +256,7 @@ def lichii_row(c, r):
     name = (r.get("name") or "").strip()
     if name.lower() == "anonymous":   # every anonymous player has this name: count them by their report
         name = ""
-    return report(c, c.games.find_or_add(r.get("gameTitle")), c.forks.find(build) or "lichii", build, gpu_maker(r.get("gpu")),
+    return report(c, c.games.find_or_add(r.get("gameTitle")), c.forks.find(build) or "lichii", build, gpu_maker(r.get("gpu")), os_of(r.get("os")),
                   OUTCOME.get(str(r.get("outcome", "")).lower()), day(r.get("createdAt")),
                   who("lichii", r.get("handle") or name or r.get("id")))
 
@@ -300,33 +291,6 @@ def src_lichii(c, prev, full):
     return out
 
 
-def gh_list(url, since_at, per=100, pages=5):
-    url += ("&" if "?" in url else "?") + (f"since={since_at}&" if since_at else "")
-    for page in range(1, pages + 1):
-        rows = get(f"{url}per_page={per}&page={page}") or []
-        yield from rows
-        if len(rows) < per:
-            break
-
-
-HERE = "https://api.github.com/repos/tom-tour/forkbay-compat/issues?labels=report&state=all"
-
-
-def src_here(c, prev, full):
-    start, s = NOW, None if full else since(prev, MARGIN)
-    rows = {} if s is None else dict(prev.get("rows") or {})
-    for i in gh_list(HERE, s):
-        k = str(i["number"])
-        if i.get("pull_request") or any(l["name"] in ("invalid", "spam") for l in i.get("labels", [])):
-            rows.pop(k, None)
-            continue
-        f = form_fields(i.get("body"))
-        rows[k] = report(c, c.games.find(f.get("game", ""), f.get("program id", "")) or c.games.find_or_add(f.get("game")),
-                         c.forks.find(f.get("emulator", "")), f.get("emulator build", ""), gpu_maker(f.get("graphics card")),
-                         outcome_of(f.get("result", "")), day(i.get("created_at")), who("gh", i["user"]["login"]))
-    return {"at": iso(start), "rows": rows}
-
-
 def src_eglantine_wiki(c, prev, full):
     status, h, md = fetch("https://raw.githubusercontent.com/wiki/Eglantine-Community/Eglantine/Game-Compatibility.md", prev.get("etag"))
     if status == 304:
@@ -345,7 +309,7 @@ def src_eglantine_wiki(c, prev, full):
             continue
         badge = (re.search(r"\]\[(\w+)\]", cells[2]) or [None, ""])[1]
         d = re.search(r"\d{4}-\d{2}-\d{2}", cells[3])
-        rows[str(n)] = report(c, c.games.find(cells[0]), "eglantine", cells[3], "", OUTCOME.get(badge.lower()),
+        rows[str(n)] = report(c, c.games.find(cells[0]), "eglantine", cells[3], "", "", OUTCOME.get(badge.lower()),
                               day(d.group(0) + "T00:00:00Z") if d else None, who("wiki", cells[0]))
     return {"etag": h.get("ETag"), "rows": rows}
 
@@ -374,127 +338,15 @@ def src_wichforks(c, prev, full):
             except ValueError:
                 when = None
         rows[str(n)] = report(c, c.games.find(r.get("game", "")) or c.games.find_or_add(r.get("game")), fork,
-                              r.get("build", ""), gpu_maker(r.get("gpu_vendor") or r.get("gpu")), res, when,
+                              r.get("build", ""), gpu_maker(r.get("gpu_vendor") or r.get("gpu")), "", res, when,
                               who("wf", r.get("source"), r.get("gpu"), r.get("cpu"), r.get("game")))
     return {"etag": h.get("ETag"), "rows": rows}
 
 
-def issue_problem(c, i, fork):
-    """A GitHub issue as a problem for a game, or None when it names none."""
-    if i.get("pull_request"):
-        return None
-    f = form_fields(i.get("body"))
-    name = f.get("game", "")
-    g = None if re.search(r"other|not listed", name, re.I) else c.games.find(name)
-    g = g or c.games.find(i.get("title", "")) or c.games.find((f.get("steps to reproduce") or "")[:300])
-    if not g:
-        return None
-    return problem(g, c.forks.find(f.get("emulator", "")) or fork, gpu_maker(f.get("graphics card")), i.get("state") == "open",
-                   day(i.get("created_at")))
-
-
-EGLANTINE = "https://api.github.com/repos/Eglantine-Community/Eglantine/issues?state=all"
-EG_LABELS = ("game-bug", "game-support")
-
-
-def src_eglantine_issues(c, prev, full):
-    """Issues with a game label. In full: one list per label, merged by number; else every issue changed since."""
-    start, s = NOW, None if full else since(prev, MARGIN)
-    probs = {} if s is None else dict(prev.get("probs") or {})
-    urls = [f"{EGLANTINE}&labels={l}" for l in EG_LABELS] if s is None else [EGLANTINE]
-    for url in urls:
-        for i in gh_list(url, s):
-            k = str(i["number"])
-            labelled = any(l["name"] in EG_LABELS for l in i.get("labels") or [])
-            p = issue_problem(c, i, "eglantine") if labelled else None
-            if p:
-                probs[k] = p
-            else:
-                probs.pop(k, None)
-    return {"at": iso(start), "probs": probs}
-
-
-def src_lichii_issues(c, prev, full):
-    start, s = NOW, None if full else since(prev, SEARCH_MARGIN)
-    probs = {} if s is None else dict(prev.get("probs") or {})
-    q = 'repo:zortos293/Lichii is:issue "[GBug]" in:title' + (f" updated:>={s}" if s else "")
-    for page in range(1, 6):
-        doc = get(f"https://api.github.com/search/issues?q={urllib.parse.quote(q)}&sort={'updated' if s else 'created'}&order=desc&per_page=100&page={page}") or {}
-        rows = doc.get("items", [])
-        for i in rows:
-            p = issue_problem(c, i, "lichii")
-            if p:
-                probs[str(i["number"])] = p
-            else:
-                probs.pop(str(i["number"]), None)
-        if len(rows) < 100:
-            break
-    return {"at": iso(start), "probs": probs}
-
-
-def src_github_issues(repo, fork, skip_title=r"^fork scan"):
-    """Problems from a GitHub tracker without game labels: the game from the title or the form."""
-    def read(c, prev, full):
-        start, s = NOW, None if full else since(prev, MARGIN)
-        probs = {} if s is None else dict(prev.get("probs") or {})
-        for i in gh_list(f"https://api.github.com/repos/{repo}/issues?state=all", s):
-            k = str(i["number"])
-            f = form_fields(i.get("body"))
-            g = None if i.get("pull_request") or re.search(skip_title, i.get("title", ""), re.I) else \
-                c.games.find(i.get("title", "")) or c.games.find(f.get("game", ""))
-            if g:
-                probs[k] = problem(g, fork, gpu_maker(f.get("system configuration") or f.get("graphics card")),
-                                   i.get("state") == "open", day(i.get("created_at")))
-            else:
-                probs.pop(k, None)
-        return {"at": iso(start), "probs": probs}
-    return read
-
-
-# The game labels of Banana Native's tracker.
-LABEL_GAMES = {"dkb": "Donkey Kong Bananza", "mkw": "Mario Kart World", "oot": "Ocarina of Time", "pokopia": "Pokemon Pokopia",
-               "splatoon": "Splatoon Raiders", "starfox": "Star Fox", "wonder": "Super Mario Bros. Wonder",
-               "fire-emblem": "Fire Emblem Fortune's Weave", "mario-tennis": "Mario Tennis Fever"}
-
-
-def src_forgejo_issues(base, repo, fork):
-    """Problems from a Forgejo tracker (git.eden-emu.dev): the game from its label, its title or its form."""
-    def read(c, prev, full):
-        start, s = NOW, None if full else since(prev, MARGIN)
-        probs = {} if s is None else dict(prev.get("probs") or {})
-        for page in range(1, 21):
-            rows = get(f"{base}/api/v1/repos/{repo}/issues?state=all&type=issues&limit=50&page={page}" + (f"&since={s}" if s else "")) or []
-            for i in rows:
-                k = str(i["number"])
-                labels = [l["name"] for l in i.get("labels") or []]
-                g = None
-                if not any(re.search(r"game-request|feature|question|duplicate|invalid", l) for l in labels):
-                    g = next((c.games.find(LABEL_GAMES[l[5:]]) for l in labels if l.startswith("game/") and l[5:] in LABEL_GAMES), None)
-                    f = form_fields(i.get("body"))
-                    g = g or c.games.find(i.get("title", ""), f.get("game title id and version", "")) or c.games.find(f.get("game", ""))
-                if g:
-                    probs[k] = problem(g, fork, gpu_maker(f.get("system configuration") or f.get("gpu driver")),
-                                       i.get("state") == "open", day(i.get("created_at")))
-                else:
-                    probs.pop(k, None)
-            if len(rows) < 50:
-                break
-        return {"at": iso(start), "probs": probs}
-    return read
-
-
 SOURCES = [
     ("lichii-site", "Lichii report site", "https://lichii.zortos.me/reports", src_lichii),
-    ("here", "Players (NX2 Compat)", "https://github.com/tom-tour/forkbay-compat/issues?q=label%3Areport", src_here),
     ("eg-wiki", "Eglantine wiki", "https://github.com/Eglantine-Community/Eglantine/wiki/Game-Compatibility", src_eglantine_wiki),
     ("wf-reports", "wichforks reports", "https://github.com/riyadhHDA/wichforks", src_wichforks),
-    ("eg-issues", "Eglantine issues", "https://github.com/Eglantine-Community/Eglantine/issues", src_eglantine_issues),
-    ("li-issues", "Lichii issues", "https://github.com/zortos293/Lichii/issues", src_lichii_issues),
-    ("or-issues", "Orchid issues", "https://github.com/MythosOfs/Orchid/issues", src_github_issues("MythosOfs/Orchid", "orchid")),
-    ("bn-issues", "Banana Native issues", "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues",
-     src_forgejo_issues("https://git.eden-emu.dev", "Wick3dPhant0m/BananaNative", "banana-native")),
-    ("pd-issues", "PokeDinner issues", "https://git.eden-emu.dev/Franseven/PokeDinner-a-Eglantine-Fork/issues",
-     src_forgejo_issues("https://git.eden-emu.dev", "Franseven/PokeDinner-a-Eglantine-Fork", "pokedinner")),
 ]
 
 
@@ -534,88 +386,44 @@ def want_full(st):
 
 
 # --- Counting ---
-def wilson(k, n, z=1.96):
-    if not n:
-        return 0.0, 0.0
-    p, d = k / n, 1 + z * z / n
-    c = (p + z * z / (2 * n)) / d
-    h = z * math.sqrt(max(0.0, p * (1 - p) / n + z * z / (4 * n * n))) / d
-    return max(0.0, c - h), min(1.0, c + h)
-
-
-def verdict(lo, hi, n):
-    return "works" if n >= MIN_EFFECTIVE and lo >= WORKS_LOW else "fails" if n >= MIN_EFFECTIVE and hi <= FAILS_HIGH else "unsure"
-
-
 def known_builds(reports):
     """Per emulator: the builds seen in at least 2 reports, newest first."""
     count = defaultdict(Counter)
     for r in reports:
         if r["bkey"]:
             count[r["fork"]][r["bkey"]] += 1
-    return {f: sorted((b for b, n in c.items() if n >= 2), reverse=True) for f, c in count.items()}
-
-
-def weight(r, known):
-    kb = known.get(r["fork"])
-    if r["bkey"] and kb:
-        return BUILD_DECAY ** sum(1 for b in kb if b > r["bkey"])
-    return BUILD_DECAY ** ((NOW - r["date"]).total_seconds() / 86400 / AGE_STEP)
-
-
-def counts(rows):
-    n = len(rows)
-    good = sum(r["out"] == "good" for r in rows)
-    mid = sum(r["out"] == "mid" for r in rows)
-    builds = sorted({r["bkey"] for r in rows if r["bkey"]})
-    srcs = Counter(r["src"] for r in rows)
-    last = max((r["date"] for r in rows if r["date"]), default=None)
-    out = {"n": n, "good": good, "mid": mid, "bad": n - good - mid, "sources": dict(sorted(srcs.items())),
-           "last": last.strftime("%Y-%m-%d") if last else None}
-    if builds:
-        out["builds"] = [build_text(builds[0]), build_text(builds[-1])]
-    return out
-
-
-def summary(rows):
-    """Every report counted the same."""
-    out = counts(rows)
-    lo, hi = wilson(out["good"], out["n"])
-    out.update(share=round(out["good"] / out["n"], 3), nEff=out["n"], low=round(lo, 3), high=round(hi, 3), verdict=verdict(lo, hi, out["n"]))
-    return out
-
-
-def weighted(rows, known):
-    """The latest builds count most. The range is taken on the effective number of reports (Kish)."""
-    out = counts(rows)
-    w = [weight(r, known) for r in rows]
-    sw, sw2 = sum(w), sum(x * x for x in w)
-    p = sum(x for x, r in zip(w, rows) if r["out"] == "good") / sw
-    n_eff = sw * sw / sw2
-    lo, hi = wilson(p * n_eff, n_eff)
-    out.update(share=round(p, 3), nEff=round(n_eff, 1), low=round(lo, 3), high=round(hi, 3), verdict=verdict(lo, hi, n_eff))
-    return out
+    return {f: [build_text(b) for b in sorted((b for b, n in c.items() if n >= 2), reverse=True)] for f, c in count.items()}
 
 
 def expand(st, c):
-    """The reports and problems of every source, from the whole state."""
-    reports, problems = [], []
+    """The reports of every source, from the whole state."""
+    reports = []
     for sid, s in sorted(st["sources"].items()):
         for k, row in sorted((s.get("rows") or {}).items()):
             if row.get("gn"):
                 c.games.others.setdefault(row["g"], row["gn"])
-            reports.append({"src": sid, "id": k, "game": row["g"], "fork": row["f"], "gpu": row["gpu"], "out": row["o"],
-                            "date": day(row["t"]) if row.get("t") else None, "who": row["w"],
+            reports.append({"src": sid, "id": k, "game": row["g"], "fork": row["f"], "gpu": row["gpu"], "os": row.get("os", ""),
+                            "out": row["o"], "date": day(row["t"]) if row.get("t") else None, "who": row["w"],
                             "bkey": tuple(row["b"]) if row.get("b") else None, "bh": row.get("bh")})
-        for k, p in sorted((s.get("probs") or {}).items()):
-            problems.append({"game": p["g"], "fork": p["f"], "gpu": p["gpu"], "open": p["open"],
-                             "date": day(p["t"]) if p.get("t") else None})
-    return reports, problems
+    return reports
 
 
 def changes(old, new):
-    a, b = old.get("rows") or old.get("probs") or {}, new.get("rows") or new.get("probs") or {}
+    a, b = old.get("rows") or {}, new.get("rows") or {}
     return sum(k not in a for k in b), sum(k not in b for k in a), sum(k in b and a[k] != b[k] for k in a)
+
+
+def emulators(c, known):
+    """The emulators the counts name: their name, systems, addresses (to find them among a player's) and known builds."""
+    doc = json.loads((ROOT / "data" / "projects-list.json").read_text(encoding="utf-8"))
+    out = {}
+    for p in doc["projects"]:
+        if p.get("kind") != "emulator":
+            continue
+        base = "https://github.com" if p["host"] == "github" else p["host"]
+        repos = [f"{base}/{r}".lower() for r in [p["repo"], *p.get("moved", [])]]
+        out[p["id"]] = {"name": p["name"], "platforms": p["platforms"], "repos": repos, "builds": known.get(p["id"], [])[:12]}
+    return out
 
 
 def main():
@@ -637,15 +445,12 @@ def main():
     if full and ok:
         st["fullAt"] = iso(NOW)
 
-    reports, problems = expand(st, c)
+    reports = expand(st, c)
     sources = {}
     for sid, name, url, _ in SOURCES:
-        s = st["sources"][sid]
         mine = [r for r in reports if r["src"] == sid]
-        probs = len(s.get("probs") or {})
-        sources[sid] = {"name": name, "url": url, "read": len(mine) + probs,
-                        "used": sum(bool(r["game"] and r["fork"] and r["out"]) for r in mine) + probs}
-        if s.get("error"):
+        sources[sid] = {"name": name, "url": url, "read": len(mine), "used": sum(bool(r["game"] and r["fork"] and r["out"]) for r in mine)}
+        if st["sources"][sid].get("error"):
             sources[sid]["error"] = True
     reports = [r for r in reports if r["game"] and r["fork"] and r["out"]]
 
@@ -653,62 +458,34 @@ def main():
     latest = {}
     for r in sorted(reports, key=lambda r: (r["date"] or datetime.min.replace(tzinfo=timezone.utc), r["src"], r["id"])):
         latest[(r["src"], r["who"], r["game"], r["fork"], r["bkey"] or r["bh"] or "")] = r
-    reports = list(latest.values())
+    reports = [r for r in latest.values() if r["date"] and r["date"] >= NOW - timedelta(days=MAX_DAYS)]
 
-    window = [r for r in reports if r["date"] and r["date"] >= NOW - timedelta(days=MAX_DAYS)]
-    known = known_builds(window)
-    by, by_win, prob_by = defaultdict(list), defaultdict(list), defaultdict(list)
+    # One count per game, emulator, build, card maker and system. A report without a build keeps its day instead,
+    # since only its age says how much it still counts.
+    cells = defaultdict(lambda: [0, 0, 0])
     for r in reports:
-        by[(r["game"], r["fork"])].append(r)
-    for r in window:
-        by_win[(r["game"], r["fork"])].append(r)
-    for p in problems:
-        prob_by[(p["game"], p["fork"])].append(p)
-
-    out_games = {}
+        b = build_text(r["bkey"]) if r["bkey"] else ""
+        cells[(r["game"], r["fork"], b, r["gpu"], r["os"], "" if b else r["date"].strftime("%Y-%m-%d"))][
+            {"good": 0, "mid": 1, "bad": 2}[r["out"]]] += 1
     names = {g["slug"]: g for g in c.games.list}
-    since_p = NOW - timedelta(days=PROBLEM_DAYS)
-    for (g, f) in sorted(set(by) | set(prob_by)):
-        entry = {"name": c.forks.names.get(f, f)}
-        for label, rows, count in (("recent", by_win.get((g, f), []), lambda x: weighted(x, known)), ("all", by.get((g, f), []), summary)):
-            if not rows:
-                continue
-            entry[label] = {"any": count(rows)}
-            for maker in GPUS:
-                sub = [r for r in rows if r["gpu"] == maker]
-                if sub:
-                    entry[label][maker] = count(sub)
-        kb = known.get(f)
-        last = [r for r in by_win.get((g, f), []) if kb and r["bkey"] == kb[0]]
-        if last:
-            entry["latest"] = {"build": build_text(kb[0]), "n": len(last), "good": sum(r["out"] == "good" for r in last)}
-        pl = prob_by.get((g, f), [])
-        if pl:
-            entry["problems"] = {"open": sum(p["open"] for p in pl), "openRecent": sum(p["open"] and bool(p["date"]) and p["date"] >= since_p for p in pl),
-                                 "fixed": sum(not p["open"] for p in pl)}
-            for maker in GPUS:
-                k = sum(p["open"] and p["gpu"] == maker for p in pl)
-                if k:
-                    entry["problems"][maker] = k
+    out_games = {}
+    for (g, f, b, gpu, os_name, d), n in sorted(cells.items()):
         game = out_games.setdefault(g, {"name": names[g]["name"] if g in names else c.games.others.get(g, g),
-                                        "ids": names[g].get("ids", []) if g in names else [], "forks": {}})
-        game["forks"][f] = entry
+                                        "ids": names[g].get("ids", []) if g in names else [], "cells": []})
+        game["cells"].append([f, b, gpu, os_name, d, *n])
 
-    doc = {"every": 2, "method": "builds", "recentDays": MAX_DAYS, "buildDecay": BUILD_DECAY, "minReports": MIN_EFFECTIVE,
-           "worksLow": WORKS_LOW, "failsHigh": FAILS_HIGH, "sources": sources, "games": out_games}
+    doc = {"v": 2, "every": 2, "days": MAX_DAYS, "method": METHOD, "sources": sources,
+           "emulators": emulators(c, known_builds(reports)), "games": out_games}
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     # The date only changes with the numbers, so that a run with nothing new writes nothing.
     doc_cmp = {k: v for k, v in old.items() if k != "generated"}
     doc["generated"] = old.get("generated") if doc_cmp == doc else NOW.strftime("%Y-%m-%dT%H:%MZ")
-    OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=False) + "\n", encoding="utf-8")
+    OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     if ok:
         save_state(st)
-    if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
-            fh.write(f"full={'true' if full else 'false'}\n")
     used = sum(s.get("used", 0) for s in sources.values())
     print(f"{'full' if full else 'new only'}: {sum(REQUESTS.values())} requests {dict(REQUESTS)}; "
-          f"{len(reports)} reports kept, {len(problems)} problems, {len(out_games)} games, sources used: {used}")
+          f"{len(reports)} reports counted, {sum(len(g['cells']) for g in out_games.values())} counts, {len(out_games)} games, sources used: {used}")
     return 0 if ok else 1
 
 

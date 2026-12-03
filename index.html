@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NX2 Compat</title>
-<meta name="description" content="Switch 2 emulator game reports from every source, side by side: Lichii, Eglantine, wichforks, nxnative, switch2e and players, with how active each project is.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Which Switch 2 emulator runs each game, on your graphics card and system: the reports of every source, counted every 2 hours.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <a class="brand" href="#/"><img src="icon.png" alt=""><span><b>NX2 Compat</b><small data-t="Switch 2 emulator reports, from every source">Switch 2 emulator reports, from every source</small></span></a>
+  <a class="brand" href="#/"><img src="icon.png" alt=""><span><b>NX2 Compat</b><small data-t="Which Switch 2 emulator runs each game, on your hardware">Which Switch 2 emulator runs each game, on your hardware</small></span></a>
   <div class="hright">
-    <a class="btn primary" id="newReport" target="_blank" rel="noopener" data-t="Send a report">Send a report</a>
+    <span class="meta" id="updated"></span>
     <div class="seg" id="lang"><button data-l="en">EN</button><button data-l="fr">FR</button></div>
   </div>
 </header>
 <main>
-  <section id="sources" class="sources"></section>
   <section id="view"></section>
 </main>
 <footer>
-  <p data-t="Reports are read live from each source when you open this page; only the reports sent here are kept here. Nothing here links to games, keys or firmware.">Reports are read live from each source when you open this page; only the reports sent here are kept here. Nothing here links to games, keys or firmware.</p>
+  <p data-t="Counted every 2 hours from the reports of every source. Only numbers are kept here, never the text of a report. Nothing here links to games, keys or firmware.">Counted every 2 hours from the reports of every source. Only numbers are kept here, never the text of a report. Nothing here links to games, keys or firmware.</p>
   <p><a href="https://github.com/tom-tour/forkbay-compat" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/tom-tour/nx2-launcher" target="_blank" rel="noopener">NX2 Launcher</a> · <a href="https://ko-fi.com/tom_t" target="_blank" rel="noopener">Ko-fi</a></p>
 </footer>
+<script src="verdict.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,21 +1,16 @@
 {
- "note": "The projects followed by NX2 Compat. kind is emulator or recomp (a native port built from the player's own copy of one game). games lists program ids; empty means any game. Activity dates are not written here: tools/projects.py reads them every day into projects.json.",
+ "note": "The emulators NX2 Compat counts reports for. moved lists the addresses a project was published under since, so that NX2 Launcher finds it among its own.",
  "projects": [
-  { "id": "eglantine", "name": "Eglantine", "kind": "emulator", "host": "github", "repo": "Eglantine-Community/Eglantine", "platforms": ["Windows", "Linux", "Android"], "games": [] },
-  { "id": "lichii", "name": "Lichii", "kind": "emulator", "host": "github", "repo": "zortos293/Lichii", "platforms": ["Windows", "Linux"], "games": [] },
-  { "id": "orchid", "name": "Orchid", "kind": "emulator", "host": "github", "repo": "MythosOfs/Orchid", "platforms": ["Windows", "Linux", "macOS"], "games": [] },
-  { "id": "fritchii", "name": "Fritchii", "kind": "emulator", "host": "github", "repo": "Frizti/Fritchii", "platforms": ["Windows"], "games": ["0400486024DEC000"] },
-  { "id": "smileytatsu", "name": "SmileyTatsu", "kind": "emulator", "host": "github", "repo": "SmileyTatsu/Eglantine", "platforms": ["Windows", "Linux"], "games": ["0400C3F00006E000"] },
-  { "id": "selevet", "name": "Selevet Eglantine", "kind": "emulator", "host": "github", "repo": "sylvieistaken/selevet-eglantine", "platforms": ["Windows"], "games": ["0400486024DEC000"] },
-  { "id": "eglantine-steamdeck", "name": "Eglantine Steam Deck", "kind": "emulator", "host": "github", "repo": "MFS-code/Eglantine-steamdeck", "platforms": ["Steam Deck"], "games": [] },
-  { "id": "pokedinner", "name": "PokeDinner", "kind": "emulator", "host": "https://git.eden-emu.dev", "repo": "Franseven/PokeDinner-a-Eglantine-Fork", "platforms": ["Windows"], "games": ["0400A3A01EE4C000"] },
-  { "id": "fortunes-eden", "name": "Fortune's Eden", "kind": "emulator", "host": "github", "repo": "TheSneakyBadger/FEFW-Stable-with-60-FPS-Patch", "platforms": ["Windows"], "games": ["04007EF01F8AE000"] },
-  { "id": "hokkaido", "name": "Hokkaido", "kind": "emulator", "host": "github", "repo": "pavelgajdo/Hokkaido", "platforms": ["Android"], "games": [] },
-  { "id": "banana-native", "name": "Banana Native", "kind": "emulator", "host": "https://git.eden-emu.dev", "repo": "moceure/BananaNative", "platforms": ["Android"], "games": [] },
-  { "id": "recompia", "name": "Recompia", "kind": "recomp", "host": "github", "repo": "Dittobyte/Recompia", "platforms": ["Windows", "Linux", "macOS"], "games": ["0400A3A01EE4C000"] },
-  { "id": "emblemweave", "name": "EmblemWeave", "kind": "recomp", "host": "github", "repo": "XiONDiGiTaL/EmblemWeave", "platforms": ["Windows"], "games": ["04007EF01F8AE000"] },
-  { "id": "fefw-recomp", "name": "fefw-recomp", "kind": "recomp", "host": "github", "repo": "metrist38/fefw-recomp", "platforms": ["Windows"], "games": ["04007EF01F8AE000"] },
-  { "id": "nx2navi", "name": "NX2navi", "kind": "recomp", "host": "github", "repo": "tangerineturtle1/NX2navi", "platforms": ["Windows", "Linux"], "games": ["0400486024DEC000"] },
-  { "id": "longshot", "name": "Longshot", "kind": "recomp", "host": "https://git.magicbean.dev", "repo": "MagicBeanDev/Longshot", "platforms": ["Windows", "Linux"], "games": ["0400486024DEC000"] }
+  {"id": "eglantine", "name": "Eglantine", "kind": "emulator", "host": "github", "repo": "Eglantine-Community/Eglantine", "platforms": ["Windows", "Linux", "Android"]},
+  {"id": "lichii", "name": "Lichii", "kind": "emulator", "host": "github", "repo": "zortos293/Lichii", "platforms": ["Windows", "Linux"]},
+  {"id": "orchid", "name": "Orchid", "kind": "emulator", "host": "github", "repo": "MythosOfs/Orchid", "platforms": ["Windows", "Linux", "macOS"]},
+  {"id": "fritchii", "name": "Fritchii", "kind": "emulator", "host": "github", "repo": "Frizti/Fritchii", "platforms": ["Windows"]},
+  {"id": "smileytatsu", "name": "SmileyTatsu", "kind": "emulator", "host": "github", "repo": "SmileyTatsu/Eglantine", "platforms": ["Windows", "Linux"]},
+  {"id": "selevet", "name": "Selevet Eglantine", "kind": "emulator", "host": "github", "repo": "sylvieistaken/selevet-eglantine", "platforms": ["Windows"]},
+  {"id": "eglantine-steamdeck", "name": "Eglantine Steam Deck", "kind": "emulator", "host": "github", "repo": "MFS-code/Eglantine-steamdeck", "platforms": ["Steam Deck"]},
+  {"id": "pokedinner", "name": "PokeDinner", "kind": "emulator", "host": "https://git.eden-emu.dev", "repo": "Franseven/PokeDinner-a-Eglantine-Fork", "platforms": ["Windows"]},
+  {"id": "fortunes-eden", "name": "Fortune's Eden", "kind": "emulator", "host": "github", "repo": "TheSneakyBadger/FEFW-Stable-with-60-FPS-Patch", "platforms": ["Windows"]},
+  {"id": "hokkaido", "name": "Hokkaido", "kind": "emulator", "host": "github", "repo": "pavelgajdo/Hokkaido", "platforms": ["Android"]},
+  {"id": "banana-native", "name": "Banana Native", "kind": "emulator", "host": "https://git.eden-emu.dev", "repo": "moceure/BananaNative", "platforms": ["Android"], "moved": ["Wick3dPhant0m/BananaNative"]}
  ]
 }

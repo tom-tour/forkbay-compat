@@ -34,7 +34,6 @@ class Web:
 
     def __init__(self):
         self.lichii = []          # newest first
-        self.eglantine = []       # GitHub issues
         self.wiki = "| Game Title | a | b | c | d |\n|--|--|--|--|--|\n| Mario Kart World | x | [![]][Playable] | 2026-11-20 | y |\n"
         self.calls = []
 
@@ -52,25 +51,11 @@ class Web:
                 tag = f'"{hash(self.wiki)}"'
                 return (304, headers(ETag=tag), None) if etag == tag else (200, headers(ETag=tag), self.wiki)
             return 200, headers(), json.dumps({"reports": []})
-        if u.path.endswith("/Eglantine/issues"):
-            rows = self.eglantine
-            if "labels" in q:
-                rows = [i for i in rows if any(l["name"] == q["labels"] for l in i["labels"])]
-            if "since" in q:
-                rows = [i for i in rows if i["updated_at"] >= q["since"]]
-            return 200, headers(), json.dumps(rows if q.get("page") == "1" else [])
-        if "search/issues" in url:
-            return 200, headers(), json.dumps({"items": []})
         return 200, headers(), "[]"
 
 
-def lichii(n, game="Mario Kart World", outcome="Playable", build="Lichii build 457", name="Anonymous", days=1, gpu="RTX 4070"):
-    return {"id": f"id-{n}", "gameTitle": game, "outcome": outcome, "build": build, "name": name, "gpu": gpu, "createdAt": at(days)}
-
-
-def issue(n, labels, updated_days=1, title="Mario Kart World crashes", state="open"):
-    return {"number": n, "title": title, "body": "", "state": state, "labels": [{"name": l} for l in labels],
-            "created_at": at(5), "updated_at": at(updated_days), "user": {"login": "someone"}}
+def lichii(n, game="Mario Kart World", outcome="Playable", build="Lichii build 457", name="Anonymous", days=1, gpu="RTX 4070", os_name="Windows 11"):
+    return {"id": f"id-{n}", "gameTitle": game, "outcome": outcome, "build": build, "name": name, "gpu": gpu, "os": os_name, "createdAt": at(days)}
 
 
 class Base(unittest.TestCase):
@@ -107,30 +92,16 @@ class Base(unittest.TestCase):
 class Reading(Base):
     def test_new_only_gives_the_same_numbers_as_reading_everything(self):
         self.web.lichii = [lichii(i, name=f"p{i}") for i in range(40)]
-        self.web.eglantine = [issue(1, ["game-bug"], 9), issue(2, ["game-support"], 9)]
         self.run_stats(full=True)
         self.web.lichii = [lichii(100 + i, name=f"q{i}", outcome="Unplayable") for i in range(3)] + self.web.lichii
-        self.web.eglantine[0]["state"], self.web.eglantine[0]["updated_at"] = "closed", at(0)
-        self.web.eglantine.append(issue(3, ["game-bug"], 0))
         new_only = self.run_stats()
         self.assertEqual(sum("lichii" in u for u in self.web.calls), 1, "one page of Lichii holds a known report")
         self.assertEqual(new_only, self.run_stats(full=True))
 
-    def test_an_issue_with_both_labels_counts_once(self):
-        self.web.eglantine = [issue(1, ["game-bug", "game-support"])]
-        doc = self.run_stats(full=True)
-        self.assertEqual(doc["sources"]["eg-issues"]["used"], 1)
-
-    def test_an_issue_that_loses_its_label_leaves(self):
-        self.web.eglantine = [issue(1, ["game-bug"], 9)]
-        self.run_stats(full=True)
-        self.web.eglantine = [issue(1, ["question"], 0)]
-        self.assertEqual(self.run_stats()["sources"]["eg-issues"]["used"], 0)
-
     def test_anonymous_players_are_not_one_person(self):
         self.web.lichii = [lichii(i) for i in range(6)]
         doc = self.run_stats(full=True)
-        self.assertEqual(doc["games"]["mario-kart-world"]["forks"]["lichii"]["recent"]["any"]["n"], 6)
+        self.assertEqual(sum(sum(c[5:]) for c in doc["games"]["mario-kart-world"]["cells"] if c[0] == "lichii"), 6)
 
     def test_a_file_that_did_not_change_is_not_read_again(self):
         self.run_stats(full=True)
@@ -146,10 +117,9 @@ class Reading(Base):
 
     def test_the_state_keeps_no_text_and_no_name(self):
         self.web.lichii = [lichii(1, name="SomePlayerName", build="Lichii secret-build")]
-        self.web.eglantine = [issue(1, ["game-bug"], title="Mario Kart World private words")]
         self.run_stats(full=True)
         state = (Path(self.tmp.name) / "stats-state.json").read_text(encoding="utf-8")
-        for word in ("SomePlayerName", "secret-build", "private words", "someone", "id-1"):
+        for word in ("SomePlayerName", "secret-build", "id-1"):
             self.assertNotIn(word, state)
 
     def test_a_lost_or_old_state_reads_everything_again(self):
@@ -170,25 +140,32 @@ class Reading(Base):
 
 
 class Counting(Base):
-    def test_a_build_that_fixed_the_game_is_not_held_back_by_older_ones(self):
-        old = [lichii(i, name=f"o{i}", outcome="Unplayable", build="Lichii build 300", days=20) for i in range(12)]
-        new = [lichii(100 + i, name=f"n{i}", outcome="Playable", build=f"Lichii build {340 + i % 2}", days=2) for i in range(8)]
-        self.web.lichii = new + old
+    def test_one_count_per_game_emulator_build_card_and_system(self):
+        self.web.lichii = [lichii(1, name="a"), lichii(2, name="b"), lichii(3, name="c", outcome="Runs", gpu="Radeon RX 7800", os_name="SteamOS"),
+                           lichii(4, name="d", build="nightly", outcome="Unplayable", days=3), lichii(5, name="e", build="Lichii build 450")]
         doc = self.run_stats(full=True)
-        e = doc["games"]["mario-kart-world"]["forks"]["lichii"]
-        self.assertNotEqual(e["recent"]["any"]["verdict"], "fails")
-        self.assertEqual(e["all"]["any"]["verdict"], "unsure")
-        self.assertEqual(e["latest"], {"build": "341", "n": 4, "good": 4})
+        cells = doc["games"]["mario-kart-world"]["cells"]
+        self.assertIn(["lichii", "457", "NVIDIA", "Windows", "", 2, 0, 0], cells)
+        self.assertIn(["lichii", "457", "AMD", "Linux", "", 0, 1, 0], cells)
+        self.assertIn(["lichii", "", "NVIDIA", "Windows", "2026-11-30", 0, 0, 1], cells)   # no build: its day instead
+        self.assertEqual(doc["emulators"]["lichii"]["builds"], ["457"])                 # seen in 2 reports at least
+        self.assertIn("https://github.com/zortos293/lichii", doc["emulators"]["lichii"]["repos"])
+        self.assertEqual(set(doc["method"]), {"buildDecay", "ageStep", "minReports", "worksLow", "failsHigh"})
 
-    def test_a_game_that_works_on_the_latest_builds_is_playable(self):
-        self.web.lichii = [lichii(i, name=f"p{i}", build=f"Lichii build {450 + i % 3}") for i in range(12)]
-        self.assertEqual(self.run_stats(full=True)["games"]["mario-kart-world"]["forks"]["lichii"]["recent"]["any"]["verdict"], "works")
+    def test_reports_older_than_the_window_are_left_out(self):
+        self.web.lichii = [lichii(1, name="a", days=61), lichii(2, name="b", days=59)]
+        doc = self.run_stats(full=True)
+        self.assertEqual(sum(sum(c[5:]) for c in doc["games"]["mario-kart-world"]["cells"] if c[0] == "lichii"), 1)
 
     def test_versions_order_like_builds(self):
         self.assertEqual(stats.build_key("Lichii build 457"), (457,))
         self.assertEqual(stats.build_key("Fritchii v5.8.4"), (5, 8, 4))
         self.assertGreater(stats.build_key("v5.10.0"), stats.build_key("v5.9.2"))
         self.assertIsNone(stats.build_key("nightly"))
+
+    def test_systems(self):
+        for text, want in (("Windows 11 Version 26H2", "Windows"), ("CachyOS", "Linux"), ("SteamOS", "Linux"), ("Android 14", "Android"), ("macOS 15", "macOS"), ("", "")):
+            self.assertEqual(stats.os_of(text), want)
 
     def test_reports_that_tie_have_the_same_winner_in_any_order(self):
         self.web.lichii = [lichii(1, name="same", outcome="Playable"), lichii(2, name="same", outcome="Unplayable")]
